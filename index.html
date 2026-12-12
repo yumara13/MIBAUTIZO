@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -1734,7 +1734,7 @@ footer { background:#293e32; color:#f2e5c6; }
     <h1 class="hero-title gold-text">Mi Bautizo</h1>
 
     <div class="photo-frame">
-      <img src="./naim.jpeg" alt="Fotografía de Naim Isaac">
+      <img src="naim.jpeg" alt="Fotografía de Naim Isaac">
     </div>
 
     <h2 class="child-name gold-text">Naim Isaac</h2>
@@ -1774,7 +1774,7 @@ footer { background:#293e32; color:#f2e5c6; }
 
     <article class="date-card reveal">
       <div class="date-icon-image" aria-label="Calendario">
-        <img src="./fecha.png" alt="Icono de calendario">
+        <img src="fecha.png" alt="Icono de calendario">
       </div>
       <h3>FECHA</h3>
       <p>09 de enero 2027</p>
@@ -1782,7 +1782,7 @@ footer { background:#293e32; color:#f2e5c6; }
 
     <article class="date-card reveal">
       <div class="date-icon-image" aria-label="Reloj">
-        <img src="./hora.png" alt="Icono de reloj">
+        <img src="hora.png" alt="Icono de reloj">
       </div>
       <h3>HORA</h3>
       <p>16:00 horas</p>
@@ -1790,7 +1790,7 @@ footer { background:#293e32; color:#f2e5c6; }
 
     <article class="date-card reveal">
       <div class="date-icon-image" aria-label="Iglesia">
-        <img src="./iglesia.png" alt="Icono de iglesia">
+        <img src="iglesia.png" alt="Icono de iglesia">
       </div>
       <h3>LUGAR</h3>
       <p>Iglesia Santa Ana<br>de la Recoleta</p>
@@ -1917,7 +1917,7 @@ footer { background:#293e32; color:#f2e5c6; }
 
     <img src="salon.jpeg"
          alt="Fachada del Salón de Eventos Las Vegas"
-         onerror="this.style.opacity='0'">
+         onerror="this.style.display='none'; this.parentElement.classList.add('image-missing')">
 
     <div class="photo-caption">
       Salón de Eventos Las Vegas
@@ -1980,7 +1980,7 @@ footer { background:#293e32; color:#f2e5c6; }
         <img src="limite.jpeg"
              alt="Conjunto Musical Límite"
              onload="this.parentElement.classList.add('has-photo')"
-             onerror="this.remove()">
+             onerror="this.remove(); this.parentElement.classList.remove('has-photo')">
 
       </div>
 
@@ -2006,7 +2006,7 @@ footer { background:#293e32; color:#f2e5c6; }
         <img src="aurora.jpeg"
              alt="Grupo Aurora"
              onload="this.parentElement.classList.add('has-photo')"
-             onerror="this.remove()">
+             onerror="this.remove(); this.parentElement.classList.remove('has-photo')">
 
       </div>
 
@@ -2018,24 +2018,11 @@ footer { background:#293e32; color:#f2e5c6; }
 
         <p>Una presentación especial para nuestro bautizo.</p>
 
-        <!--
-        Cuando tengas el video:
-        1. Sube aurora.mp4 a assets y activa el reproductor.
-        2. O reemplaza el enlace por el enlace de TikTok.
-        -->
-
-        <video class="aurora-video" controls playsinline preload="none">
-          <source src="aurora.mp4" type="video/mp4">
-          Tu navegador no puede reproducir este video.
+        <!-- Sube video.mp4 a la misma carpeta que index.html -->
+        <video class="aurora-video" controls playsinline preload="metadata">
+          <source src="video.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. Comprueba que el archivo se llame exactamente video.mp4.
         </video>
-
-        <br><br>
-
-        <a class="music-link"
-           href="PEGA_AQUI_EL_ENLACE_DEL_VIDEO_DE_TIKTOK"
-           target="_blank" rel="noopener">
-          VER VIDEO DE INVITACIÓN ↗
-        </a>
 
       </div>
 
@@ -2051,7 +2038,7 @@ footer { background:#293e32; color:#f2e5c6; }
         <img src="amadeus.jpeg"
              alt="Grupo Amadeus de Cochabamba"
              onload="this.parentElement.classList.add('has-photo')"
-             onerror="this.remove()">
+             onerror="this.remove(); this.parentElement.classList.remove('has-photo')">
 
       </div>
 
