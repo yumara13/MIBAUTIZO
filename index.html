@@ -1739,22 +1739,210 @@ main, main > section, footer {
 
 <body>
  
-<div id="sobre-bautizo" style="position:fixed;inset:0;z-index:99999;background:#193d2d;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;">
-  <div style="width:min(100%,380px);color:#f8efd9;">
-    <p style="letter-spacing:4px;font-size:12px;color:#d8bb79;">UNA INVITACIÓN ESPECIAL</p>
-    <h1 style="font-family:Georgia,serif;font-style:italic;font-weight:normal;font-size:38px;">Para ti</h1>
-    <div style="position:relative;margin:35px auto;width:280px;height:175px;background:#f5e8c9;border:3px solid #c9a45c;border-radius:5px;box-shadow:0 10px 30px #0005;">
-      <div style="position:absolute;inset:0;background:#31543d;clip-path:polygon(0 0,100% 0,50% 65%);"></div>
-      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:38px;color:#d8bb79;">✦</div>
-      <div style="position:absolute;bottom:-2px;left:0;width:100%;height:65%;background:#e9d9b6;clip-path:polygon(0 100%,50% 0,100% 100%);"></div>
-      <div style="position:absolute;bottom:-2px;left:0;width:100%;height:65%;background:#31543d;clip-path:polygon(0 100%,50% 0,100% 100%);opacity:.95;"></div>
+ 
+<style>
+#sobre-bautizo {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(ellipse at center, #315b42, #102d22 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  text-align: center;
+  transition: opacity 1.2s ease, visibility 1.2s;
+}
+#sobre-bautizo.cerrando {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#sobre-bautizo .brillo {
+  position: absolute;
+  color: #f4d58b;
+  text-shadow: 0 0 12px #f5d78d;
+  animation: destello 2.5s infinite alternate;
+}
+#sobre-bautizo .b1 {top:15%;left:15%}
+#sobre-bautizo .b2 {top:23%;right:17%;animation-delay:.8s}
+#sobre-bautizo .b3 {bottom:19%;left:20%;animation-delay:1.2s}
+#sobre-bautizo .b4 {bottom:25%;right:15%;animation-delay:.5s}
+@keyframes destello {
+  from {opacity:.2;transform:scale(.6)}
+  to {opacity:1;transform:scale(1.4)}
+}
+#sobre-bautizo .contenido-sobre {
+  width: min(100%, 390px);
+  color: #f8edcf;
+  position: relative;
+  z-index: 2;
+}
+#sobre-bautizo .sobre-titulo {
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 42px;
+  font-weight: normal;
+  margin: 12px 0 32px;
+}
+#sobre-bautizo .sobre-caja {
+  width: min(290px, 85vw);
+  height: 180px;
+  margin: auto;
+  position: relative;
+  perspective: 900px;
+  filter: drop-shadow(0 15px 20px #0008);
+}
+#sobre-bautizo .sobre-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,#f8ebc9,#c9a45e);
+  border: 2px solid #e6c77e;
+  border-radius: 5px;
+}
+#sobre-bautizo .sobre-frente {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg,#315c40,#183b2b);
+  clip-path: polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+}
+#sobre-bautizo .sobre-solapa {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg,#f8e8bd,#c69d51);
+  clip-path: polygon(0 0,100% 0,50% 67%);
+  transform-origin: top center;
+  transition: transform 1.2s ease;
+  backface-visibility: hidden;
+  z-index: 4;
+}
+#sobre-bautizo .sobre-sello {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%,-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,#fff0b8,#b48735 75%);
+  border: 2px solid #f5dfa5;
+  color: #315039;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  z-index: 5;
+  box-shadow: 0 0 16px #e7c36c;
+  transition: opacity .5s, transform .6s;
+}
+#sobre-bautizo.abierto .sobre-solapa {
+  transform: rotateX(180deg);
+}
+#sobre-bautizo.abierto .sobre-sello {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(2);
+}
+#sobre-bautizo .sobre-boton {
+  margin-top: 34px;
+  border: 1px solid #f4dfaa;
+  border-radius: 40px;
+  padding: 15px 28px;
+  color: #193c2b;
+  background: linear-gradient(135deg,#f7e2a6,#c49a4d);
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px #e8c66b55;
+  cursor: pointer;
+}
+#sobre-bautizo .sobre-boton:disabled {
+  opacity: .6;
+}
+#sobre-bautizo .sobre-nota {
+  color: #e5d2a2;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+#sobre-bautizo .particula {
+  position: absolute;
+  color: #ffe4a0;
+  pointer-events: none;
+  animation: subir 2.8s ease-out forwards;
+}
+@keyframes subir {
+  from {opacity:0;transform:translateY(20px) scale(.5)}
+  30% {opacity:1}
+  to {opacity:0;transform:translateY(-150px) scale(1.5)}
+}
+@media (prefers-reduced-motion: reduce) {
+  #sobre-bautizo *, #sobre-bautizo {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
+<div id="sobre-bautizo">
+  <span class="brillo b1">✧</span>
+  <span class="brillo b2">✦</span>
+  <span class="brillo b3">✧</span>
+  <span class="brillo b4">✦</span>
+
+  <div class="contenido-sobre">
+    <p class="sobre-nota">UNA INVITACIÓN ESPECIAL</p>
+    <h1 class="sobre-titulo">Para ti</h1>
+
+    <div class="sobre-caja">
+      <div class="sobre-base"></div>
+      <div class="sobre-frente"></div>
+      <div class="sobre-solapa"></div>
+      <div class="sobre-sello">✝</div>
     </div>
-    <p style="font-family:Georgia,serif;font-size:23px;color:#e6cb8e;">Mi Bautizo</p>
-    <p style="font-size:19px;">Naim Isaac</p>
-    <p style="font-size:13px;color:#e6cb8e;">09 DE ENERO DE 2027</p>
-    <button onclick="document.getElementById('sobre-bautizo').remove()" style="margin-top:25px;background:#d5b36c;color:#193d2d;border:0;border-radius:30px;padding:15px 30px;font-size:15px;font-weight:bold;cursor:pointer;">ABRIR INVITACIÓN ✨</button>
+
+    <p style="font-family:Georgia,serif;font-size:23px;color:#e9ce8e;margin:25px 0 4px">
+      Mi Bautizo
+    </p>
+    <p style="margin:0;font-size:18px">Naim Isaac</p>
+    <p class="sobre-nota" style="margin-top:8px">09 DE ENERO DE 2027</p>
+
+    <button class="sobre-boton" id="abrir-sobre">
+      ABRIR MI INVITACIÓN ✨
+    </button>
   </div>
 </div>
+
+<script>
+(function () {
+  const pantalla = document.getElementById('sobre-bautizo');
+  const boton = document.getElementById('abrir-sobre');
+
+  if (!pantalla || !boton || boton.dataset.activado) return;
+  boton.dataset.activado = '1';
+
+  boton.addEventListener('click', function () {
+    if (boton.disabled) return;
+    boton.disabled = true;
+    pantalla.classList.add('abierto');
+
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('span');
+      p.className = 'particula';
+      p.textContent = i % 2 ? '✦' : '✧';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = (35 + Math.random() * 45) + '%';
+      p.style.animationDelay = Math.random() * .8 + 's';
+      pantalla.appendChild(p);
+    }
+
+    setTimeout(function () {
+      pantalla.classList.add('cerrando');
+      setTimeout(function () {
+        pantalla.remove();
+      }, 1300);
+    }, 1700);
+  });
+})();
+</script>
+ 
  
 
 <div class="progress" id="progress"></div>
