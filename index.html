@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1428,6 +1427,200 @@ footer { background:#293e32; color:#f2e5c6; }
   }
 }
 
+
+/* =========================================================
+   PORTADA FINAL · VERDE BOSQUE PROFUNDO + ARCO DORADO
+   Sin laterales tipo pilares; un solo arco superior simétrico.
+========================================================= */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(104,132,87,.34) 0%, rgba(66,94,66,.18) 36%, transparent 70%),
+    linear-gradient(135deg, #263f31 0%, #385740 48%, #233b2e 100%);
+}
+/* Un trazo arqueado fino, sin lados verticales */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(96vw, 920px);
+  height: 410px;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse 78% 112% at 50% -8%,
+    transparent 69.1%,
+    rgba(214,179,103,.18) 69.35%,
+    #c9a45e 69.75%,
+    #f0d99c 70.05%,
+    #c9a45e 70.35%,
+    rgba(214,179,103,.14) 70.65%,
+    transparent 71%
+  );
+  filter: drop-shadow(0 0 8px rgba(235,207,143,.3));
+  box-shadow: none;
+}
+/* Se eliminan las falsas cortinas/pilares laterales */
+.side-drape,
+.side-drape-left,
+.side-drape-right { display: none !important; }
+.hero-content {
+  background: linear-gradient(180deg, rgba(34,57,43,.10), rgba(34,57,43,.02));
+  text-shadow: none;
+}
+.hero-top {
+  color: #f0dfb4;
+  text-shadow: 0 1px 12px rgba(0,0,0,.28);
+}
+.hero-description {
+  color: #f7f0df;
+  text-shadow: 0 1px 10px rgba(0,0,0,.28);
+}
+.hero-subtitle,
+.scroll-cue { color: #eee0bc; text-shadow: 0 1px 10px rgba(0,0,0,.28); }
+.hero .cross {
+  border-color: rgba(226,195,125,.95);
+  background: linear-gradient(145deg, #536d50 0%, #354f3b 58%, #263f31 100%);
+  color: #f0d58e;
+  box-shadow: 0 0 0 5px rgba(255,250,224,.10),
+              0 0 0 7px rgba(184,145,62,.34),
+              0 10px 24px rgba(0,0,0,.2),
+              inset 0 1px 8px rgba(255,255,255,.14);
+}
+.hero-title, .child-name {
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.25));
+}
+.hero .photo-frame {
+  box-shadow: 0 0 0 6px rgba(255,249,226,.12),
+              0 0 0 9px rgba(209,174,102,.25),
+              0 18px 42px rgba(0,0,0,.28);
+}
+.hero::after {
+  color: #e7c77f;
+  text-shadow: 0 0 16px rgba(255,226,160,.65);
+}
+@media (max-width:720px) {
+  .hero::before { width: 112vw; height: 330px; }
+}
+
+
+
+/* =========================================================
+   AJUSTE FINAL SOLICITADO
+   Arco dorado en forma de bóveda invertida y espacios para
+   imágenes propias en las tarjetas de fecha, hora y lugar.
+========================================================= */
+.hero::before {
+  content: none !important;
+  display: none !important;
+}
+.hero-arch {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(108vw, 1120px);
+  height: min(88vh, 790px);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(235, 207, 143, .32));
+}
+.hero-arch path {
+  fill: none;
+  stroke: url(#archGold);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.hero-content {
+  z-index: 3;
+  width: min(100%, 760px);
+}
+.date-card {
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 27px 14px 25px;
+  border: 1px solid rgba(190, 151, 75, .8);
+  border-radius: 20px;
+  background: linear-gradient(155deg, #fffef8 0%, #f4f1df 58%, #e9eddb 100%);
+  box-shadow: 0 12px 30px rgba(42, 61, 42, .12), inset 0 0 0 4px rgba(255,255,255,.55);
+}
+.date-icon-image {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border: 1.5px solid #c6a45e;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf5 0%, #f2edda 100%);
+  box-shadow: 0 0 0 5px rgba(198,164,94,.12), inset 0 2px 8px rgba(255,255,255,.9);
+  overflow: hidden;
+  position: relative;
+}
+.date-icon-image::before {
+  content: "＋";
+  color: rgba(173, 133, 54, .58);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  line-height: 1;
+}
+.date-icon-image:has(img)::before { content: none; }
+.date-icon-image img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  display: block;
+}
+.date-card h3 {
+  display: inline-block;
+  padding: 4px 14px 2px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, rgba(222,204,139,.18), rgba(222,204,139,.48), rgba(222,204,139,.18));
+  color: #53603c;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.date-card p {
+  color: #394638;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .hero-arch {
+    width: 116vw;
+    height: min(78vh, 680px);
+  }
+  .hero-arch path { stroke-width: 2.5; }
+  .date-grid { gap: 9px; }
+  .date-card {
+    min-height: 215px;
+    padding: 18px 5px 17px;
+    border-radius: 15px;
+  }
+  .date-icon-image {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    margin-bottom: 11px;
+  }
+  .date-icon-image img { width: 76%; height: 76%; }
+  .date-card h3 { font-size: 14px; letter-spacing: 1px; padding: 4px 7px 2px; }
+  .date-card p { font-size: 10px; line-height: 1.5; }
+}
+
 </style>
 </head>
 
@@ -1442,6 +1635,19 @@ footer { background:#293e32; color:#f2e5c6; }
 <header class="hero" id="inicio">
 
   <div class="stars" id="stars"></div>
+  <!-- Arco dorado invertido: una sola curva simétrica, sin pilares -->
+  <svg class="hero-arch" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9c7838" stop-opacity=".35" />
+        <stop offset=".22" stop-color="#e4c77e" />
+        <stop offset=".5" stop-color="#fff0bd" />
+        <stop offset=".78" stop-color="#e4c77e" />
+        <stop offset="1" stop-color="#9c7838" stop-opacity=".35" />
+      </linearGradient>
+    </defs>
+    <path d="M 28 735 C 75 250, 245 42, 500 42 C 755 42, 925 250, 972 735" />
+  </svg>
   <div class="side-drape side-drape-left" aria-hidden="true"></div>
   <div class="side-drape side-drape-right" aria-hidden="true"></div>
 
@@ -1499,19 +1705,25 @@ footer { background:#293e32; color:#f2e5c6; }
   <div class="date-grid">
 
     <article class="date-card reveal">
-      <div class="date-icon">▦</div>
+      <div class="date-icon-image" aria-label="Espacio para añadir imagen del calendario">
+        <!-- Añade aquí: <img src="assets/icono-fecha.png" alt="Calendario"> -->
+      </div>
       <h3>FECHA</h3>
       <p>09 de enero</p>
     </article>
 
     <article class="date-card reveal">
-      <div class="date-icon">◷</div>
+      <div class="date-icon-image" aria-label="Espacio para añadir imagen del reloj">
+        <!-- Añade aquí: <img src="assets/icono-hora.png" alt="Reloj"> -->
+      </div>
       <h3>HORA</h3>
       <p>16:00 horas</p>
     </article>
 
     <article class="date-card reveal">
-      <div class="date-icon">⌂</div>
+      <div class="date-icon-image" aria-label="Espacio para añadir imagen de la iglesia">
+        <!-- Añade aquí: <img src="assets/icono-lugar.png" alt="Iglesia"> -->
+      </div>
       <h3>LUGAR</h3>
       <p>Santa Ana<br>La Recoleta</p>
     </article>
