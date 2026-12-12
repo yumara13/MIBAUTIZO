@@ -1910,6 +1910,7 @@ main, main > section, footer {
   </div>
 </div>
 
+
 <script>
 (function () {
   const pantalla = document.getElementById('sobre-bautizo');
@@ -1921,27 +1922,36 @@ main, main > section, footer {
   boton.addEventListener('click', function () {
     if (boton.disabled) return;
     boton.disabled = true;
+    boton.textContent = 'ABRIENDO... ✨';
+
+    // Inicia la apertura de la solapa
     pantalla.classList.add('abierto');
 
-    for (let i = 0; i < 24; i++) {
+    // Lluvia de partículas doradas
+    for (let i = 0; i < 55; i++) {
       const p = document.createElement('span');
       p.className = 'particula';
-      p.textContent = i % 2 ? '✦' : '✧';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.top = (35 + Math.random() * 45) + '%';
-      p.style.animationDelay = Math.random() * .8 + 's';
+      p.textContent = i % 3 === 0 ? '✦' : '✧';
+      p.style.left = (5 + Math.random() * 90) + '%';
+      p.style.top = (25 + Math.random() * 65) + '%';
+      p.style.fontSize = (12 + Math.random() * 17) + 'px';
+      p.style.animationDelay = (Math.random() * 1.5) + 's';
       pantalla.appendChild(p);
     }
 
+    // Mantiene la animación antes de revelar la invitación
     setTimeout(function () {
       pantalla.classList.add('cerrando');
+
       setTimeout(function () {
         pantalla.remove();
       }, 1300);
-    }, 1700);
+
+    }, 3200);
   });
 })();
 </script>
+ 
  
  
 
