@@ -33,6 +33,45 @@
 
 <style>
 /* =====================================================
+   PORTADA EN CELULAR: el arco dorado ENMARCA el contenido
+   (ya no lo atraviesa). Va al final para tener prioridad.
+===================================================== */
+@media(max-width:760px){
+  .hero{padding:26px 14px 100px;align-items:flex-start}
+  .hero-arch{display:none}
+
+  .hero-content{
+    width:100%;max-width:440px;margin:0 auto;
+    padding:80px 20px 26px;
+    border:1.5px solid rgba(228,199,126,.9);
+    border-radius:50% 50% 22px 22px / 120px 120px 22px 22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+    box-shadow:0 0 0 5px rgba(240,217,156,.07),0 0 28px rgba(228,199,126,.25),inset 0 0 40px rgba(240,217,156,.06);
+    transform:rotateY(calc(var(--mx,0)*2deg)) rotateX(calc(var(--my,0)*-1.5deg))
+  }
+  .hero-content::before{
+    content:"";position:absolute;inset:7px;pointer-events:none;
+    border:1px solid rgba(228,199,126,.4);
+    border-radius:50% 50% 16px 16px / 112px 112px 16px 16px
+  }
+
+  .hero-top{font-size:9px;letter-spacing:.26em}
+  .orn{margin:6px auto 10px}
+  .hero-description{max-width:100%;margin:2px 0 14px;font-size:16px;line-height:1.5}
+  .cross{width:52px;height:52px;font-size:28px;margin:0 auto 8px;transform:none}
+  .hero-title{font-size:clamp(48px,14vw,66px);margin:0 0 12px;transform:none}
+  .photo-frame{width:min(52vw,190px);margin:4px auto 14px;transform:translateZ(24px)}
+  .photo-frame::before{inset:-12px}
+  .photo-frame::after{top:-24px;right:6px;font-size:24px}
+  .child-name{font-size:clamp(64px,19vw,88px);transform:none}
+  .hero-subtitle{font-size:12px;letter-spacing:.22em}
+  .scroll-cue{margin-top:16px;font-size:8.5px}
+  .scroll-cue span{font-size:22px}
+}
+
+
+   
+/* =====================================================
    VARIABLES
 ===================================================== */
 :root{
