@@ -30,6 +30,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
+/* BOTÓN DE MÚSICA */
+.sound-btn{
+  position:fixed;top:14px;right:14px;z-index:1500;width:44px;height:44px;border-radius:50%;
+  display:none;place-items:center;font-size:20px;cursor:pointer;
+  color:#f3dba5;background:rgba(27,53,39,.88);border:1px solid #c49a51;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(0,0,0,.3);transition:.3s;overflow:hidden
+}
+.sound-btn.visible{display:grid}
+.sound-btn:hover{transform:scale(1.08)}
+.sound-btn.on{animation:latido 2s ease-in-out infinite}
+.sound-btn:not(.on)::after{
+  content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;background:#f3dba5;
+  transform:translate(-50%,-50%) rotate(-45deg)
+}
+@keyframes latido{
+  0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 0 rgba(240,217,156,.4)}
+  50%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 9px rgba(240,217,156,0)}
+}
+   
+   
 /* =====================================================
    PORTADA EN CELULAR: el arco dorado ENMARCA el contenido
    (ya no lo atraviesa). Va al final para tener prioridad.
@@ -483,7 +505,8 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
 </head>
 
 <body>
-
+<audio id="musica-fondo" src="musica.mp3" loop preload="auto"></audio>
+<button class="sound-btn" id="btnSonido" type="button" aria-label="Activar o silenciar la música" aria-pressed="false">♫</button>
 <!-- =====================================================
      SOBRE DE ENTRADA
 ===================================================== -->
@@ -1029,5 +1052,56 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
   });
 })();
 </script>
+
+   <script>
+(function(){
+  var audio = document.getElementById('musica-fondo');
+  var btn   = document.getElementById('btnSonido');
+  var abrir = document.getElementById('abrir-sobre');
+  if (!audio || !btn || !abrir) return;
+
+  audio.volume = 0.5;
+  var sonando = false;
+
+  function actualizar(){
+    btn.classList.toggle('on', sonando);
+    btn.setAttribute('aria-pressed', sonando ? 'true' : 'false');
+  }
+  function reproducir(){
+    var p = audio.play();
+    if (p && p.then){
+      p.then(function(){ sonando = true; actualizar(); })
+       .catch(function(){ sonando = false; actualizar(); });
+    }
+  }
+
+  /* Al abrir el sobre empieza la música */
+  abrir.addEventListener('click', function(){
+    reproducir();
+    btn.classList.add('visible');
+  });
+
+  /* Botón para pausar / reanudar */
+  btn.addEventListener('click', function(){
+    if (sonando){ audio.pause(); sonando = false; actualizar(); }
+    else { reproducir(); }
+  });
+
+  /* Se pausa al salir de la pestaña y vuelve al regresar */
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ audio.pause(); }
+    else if (sonando){ audio.play().catch(function(){}); }
+  });
+
+  /* Si ven el video del Grupo Aurora, la música se detiene y luego vuelve */
+  var video = document.querySelector('.aurora-video');
+  if (video){
+    video.addEventListener('play', function(){ audio.pause(); });
+    video.addEventListener('pause', function(){ if (sonando) audio.play().catch(function(){}); });
+    video.addEventListener('ended', function(){ if (sonando) audio.play().catch(function(){}); });
+  }
+})();
+</script>
+   
 </body>
 </html>
