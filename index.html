@@ -1879,6 +1879,34 @@ main, main > section, footer {
     transition-duration: .01ms !important;
   }
 }
+ 
+/* EFECTO: LA PORTADA SALE DEL SOBRE */
+#inicio {
+  position: relative;
+  z-index: 100000;
+  opacity: 0;
+  transform: translateY(65vh) scale(0.55);
+  transform-origin: center bottom;
+  transition:
+    transform 2.5s cubic-bezier(.2,.8,.25,1),
+    opacity 1.2s ease;
+}
+
+#inicio.tarjeta-emerge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* La solapa se levanta con profundidad */
+#sobre-bautizo .sobre-solapa {
+  transform-style: preserve-3d;
+  transition: transform 1.5s ease;
+}
+
+#sobre-bautizo.abierto .sobre-solapa {
+  transform: rotateX(180deg);
+}
+ 
 </style>
 
 <div id="sobre-bautizo">
@@ -1910,24 +1938,32 @@ main, main > section, footer {
   </div>
 </div>
 
-
+ 
+ 
 <script>
 (function () {
   const pantalla = document.getElementById('sobre-bautizo');
   const boton = document.getElementById('abrir-sobre');
+  const portada = document.getElementById('inicio');
 
-  if (!pantalla || !boton || boton.dataset.activado) return;
+  if (!pantalla || !boton || !portada || boton.dataset.activado) return;
   boton.dataset.activado = '1';
 
   boton.addEventListener('click', function () {
     if (boton.disabled) return;
+
     boton.disabled = true;
     boton.textContent = 'ABRIENDO... ✨';
 
-    // Inicia la apertura de la solapa
+    // Abrir el sobre
     pantalla.classList.add('abierto');
 
-    // Lluvia de partículas doradas
+    // Hacer emerger la portada original
+    setTimeout(function () {
+      portada.classList.add('tarjeta-emerge');
+    }, 500);
+
+    // Destellos dorados
     for (let i = 0; i < 55; i++) {
       const p = document.createElement('span');
       p.className = 'particula';
@@ -1935,23 +1971,21 @@ main, main > section, footer {
       p.style.left = (5 + Math.random() * 90) + '%';
       p.style.top = (25 + Math.random() * 65) + '%';
       p.style.fontSize = (12 + Math.random() * 17) + 'px';
-      p.style.animationDelay = (Math.random() * 1.5) + 's';
+      p.style.animationDelay = (Math.random() * 1.2) + 's';
       pantalla.appendChild(p);
     }
 
-    // Mantiene la animación antes de revelar la invitación
+    // Retirar el sobre cuando la portada haya emergido
     setTimeout(function () {
       pantalla.classList.add('cerrando');
 
       setTimeout(function () {
         pantalla.remove();
       }, 1300);
-
-    }, 3200);
+    }, 3000);
   });
 })();
 </script>
- 
  
  
 
