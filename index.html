@@ -1944,9 +1944,8 @@ main, main > section, footer {
 (function () {
   const pantalla = document.getElementById('sobre-bautizo');
   const boton = document.getElementById('abrir-sobre');
-  const portada = document.getElementById('inicio');
 
-  if (!pantalla || !boton || !portada || boton.dataset.activado) return;
+  if (!pantalla || !boton || boton.dataset.activado) return;
   boton.dataset.activado = '1';
 
   boton.addEventListener('click', function () {
@@ -1955,10 +1954,17 @@ main, main > section, footer {
     boton.disabled = true;
     boton.textContent = 'ABRIENDO... ✨';
 
-    // Abrir el sobre
+    // Buscar la portada al tocar el botón
+    const portada = document.getElementById('inicio');
+
+    if (!portada) {
+      boton.disabled = false;
+      boton.textContent = 'ABRIR MI INVITACIÓN ✨';
+      return;
+    }
+
     pantalla.classList.add('abierto');
 
-    // Hacer emerger la portada original
     setTimeout(function () {
       portada.classList.add('tarjeta-emerge');
     }, 500);
@@ -1971,11 +1977,10 @@ main, main > section, footer {
       p.style.left = (5 + Math.random() * 90) + '%';
       p.style.top = (25 + Math.random() * 65) + '%';
       p.style.fontSize = (12 + Math.random() * 17) + 'px';
-      p.style.animationDelay = (Math.random() * 1.2) + 's';
+      p.style.animationDelay = Math.random() * 1.2 + 's';
       pantalla.appendChild(p);
     }
 
-    // Retirar el sobre cuando la portada haya emergido
     setTimeout(function () {
       pantalla.classList.add('cerrando');
 
@@ -1986,6 +1991,7 @@ main, main > section, footer {
   });
 })();
 </script>
+ 
  
  
 
