@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -1690,6 +1690,20 @@ footer { background:#293e32; color:#f2e5c6; }
   z-index: 1;
 }
 
+
+
+/* CORRECCIÓN DE SEGURIDAD: el contenido nunca debe quedar oculto
+   si el navegador no ejecuta IntersectionObserver o JavaScript. */
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+main, main > section, footer {
+  display: block;
+  visibility: visible;
+}
 </style>
 </head>
 
@@ -2222,3 +2236,7 @@ document.getElementById("backTop").addEventListener("click", () => {
   });
 
 });
+
+</script>
+</body>
+</html>
