@@ -128,8 +128,11 @@ button {
   padding: 65px 20px 90px;
   overflow: hidden;
 
+  /* Verde eucalipto más intenso en los bordes y halo marfil para mantener la lectura */
   background:
-    radial-gradient(ellipse at 50% 45%, #fdf9ec 0%, #dce5d7 55%, #a9b99e 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(255,250,235,.98) 0%, rgba(244,242,220,.96) 25%, rgba(202,219,184,.94) 48%, rgba(112,145,104,.98) 76%, #294b3a 100%),
+    linear-gradient(135deg, #294b3a 0%, #78966e 48%, #355b43 100%);
+  isolation: isolate;
 }
 
 .hero::before {
@@ -138,11 +141,13 @@ button {
   width: min(85vw, 650px);
   height: 120%;
   top: -15%;
-  border: 1px solid #c49a51;
+  border: 1px solid #e1c27b;
   border-radius: 50% 50% 0 0;
   box-shadow:
-    0 0 0 9px #c49a5110,
-    0 0 40px #c49a5140;
+    0 0 0 9px rgba(225,194,123,.12),
+    0 0 42px rgba(225,194,123,.42),
+    inset 0 0 45px rgba(255,250,235,.12);
+  pointer-events: none;
 }
 
 .hero::after {
@@ -151,7 +156,8 @@ button {
   top: 12%;
   left: 12%;
   font-size: 35px;
-  color: var(--gold);
+  color: #f3d58d;
+  text-shadow: 0 0 18px rgba(255,230,164,.85);
   animation: float 5s infinite;
 }
 
@@ -243,7 +249,8 @@ button {
   margin: 20px auto;
   font-size: 13px;
   line-height: 2;
-  color: #465248;
+  color: #344638;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
 }
 
 .scroll-cue {
@@ -890,6 +897,537 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================
+   REDISEÑO ELEGANTE · SAGE & GOLD
+   ========================= */
+:root {
+  --green: #344b3c;
+  --green2: #526b55;
+  --sage: #aebda3;
+  --sage-light: #edf0e7;
+  --gold: #b9914d;
+  --gold2: #ead5a3;
+  --cream: #fffdf7;
+  --text: #39463b;
+  --line: rgba(185,145,77,.42);
+}
+body { background: var(--cream); color: var(--text); }
+.hero {
+  min-height: 100svh;
+  padding: clamp(54px,7vw,92px) 22px 110px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,255,248,.98) 0%, rgba(239,242,230,.96) 42%, rgba(190,205,179,.95) 100%);
+}
+.hero::before {
+  width: min(88vw, 760px); height: calc(100% - 56px); top: 28px;
+  border: 1px solid rgba(185,145,77,.72); border-radius: 48% 48% 8px 8px;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.22), inset 0 0 55px rgba(255,255,255,.32), 0 20px 70px rgba(52,75,60,.08);
+  pointer-events:none;
+}
+.hero::after { top: 13%; left: 9%; color: #c5a15e; font-size: 30px; }
+.hero-content { max-width: 760px; width: min(100%,760px); }
+.hero-top { font-size: 10px; letter-spacing: .34em; color: #92713e; margin-bottom: 10px; }
+.intro-ornament { display:flex; align-items:center; justify-content:center; gap:13px; color:var(--gold); font-size:19px; margin: 7px auto 15px; }
+.intro-ornament span { width:48px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.intro-ornament span:last-child { transform:rotate(180deg); }
+.hero-description {
+  max-width: 590px; margin: 0 auto 24px; padding: 0 12px;
+  font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2.5vw,24px);
+  line-height:1.48; color:#465447; font-style:italic; text-wrap:pretty;
+}
+.cross { font-size:clamp(43px,6vw,58px); color:#b78e4c; text-shadow:0 4px 18px rgba(185,145,77,.22); }
+.hero-title { font-size:clamp(66px,10vw,108px); margin:0; line-height:.9; }
+.child-name { font-size:clamp(68px,11vw,104px); margin:0 0 2px; line-height:.95; }
+.hero-subtitle { font-size:clamp(12px,1.8vw,16px); letter-spacing:.32em; color:#53634f; }
+.photo-frame {
+  width:min(58vw,265px); margin:25px auto 14px; padding:7px;
+  border:1px solid #c09a5b; background:linear-gradient(135deg,#fff9e9,#c09a5b,#fff3d0);
+  box-shadow:0 0 0 6px rgba(255,255,255,.58),0 18px 45px rgba(47,68,52,.17);
+}
+.photo-frame img { border:3px solid #fffaf0; }
+.scroll-cue { margin-top:22px; font-size:9px; letter-spacing:.24em; color:#455b48; }
+.scroll-cue span { font-size:25px; }
+.section { padding:clamp(72px,9vw,112px) 22px; }
+.section-light { background:linear-gradient(145deg,#fffef9 0%,#f0f2e9 100%); }
+.heading { color:#344b3c; }
+.kicker { letter-spacing:.28em; color:#a78348; }
+.date-card, .family-box, .venue-card {
+  border:1px solid rgba(185,145,77,.55); border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,252,.98),rgba(237,241,230,.94));
+  box-shadow:0 14px 38px rgba(52,75,60,.08);
+}
+.date-card { border-radius:18px; padding:32px 14px; }
+.date-card:hover, .family-box:hover, .music-card:hover { transform:translateY(-6px); }
+.gold-button { background:linear-gradient(115deg,#344b3c,#526b55); border:1px solid #c7a568; box-shadow:0 9px 24px rgba(52,75,60,.16); letter-spacing:.12em; }
+.gold-button:hover { background:linear-gradient(115deg,#c19a5b,#ead5a3); }
+.verse { background:radial-gradient(ellipse at 50% 0%,#526b55 0%,#344b3c 58%,#263a30 100%); }
+.family-box { border-radius:18px; }
+.reception { background:radial-gradient(ellipse at 50% 0%,#fffef9,#e9eee3); }
+.reception-photo { border:1px solid #c5a365; border-radius:20px; box-shadow:0 20px 55px rgba(52,75,60,.15); }
+.venue-card { border-radius:20px; }
+.music-section { background:linear-gradient(145deg,#263b30,#405a46); }
+.music-card { border:1px solid rgba(218,190,133,.65); border-radius:18px; }
+.closing { background:radial-gradient(circle at center,#fffdf6 0%,#e8eee2 70%,#c8d4bf 100%); }
+.quick-nav {
+  gap:5px; padding:7px; border:1px solid rgba(225,204,160,.8);
+  background:rgba(44,65,51,.94); box-shadow:0 12px 38px rgba(24,39,29,.25);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.quick-nav a { font-size:10px; letter-spacing:.04em; padding:11px 15px; }
+.quick-nav a:hover, .quick-nav .home { background:linear-gradient(135deg,#d7bd86,#f0dfb7); color:#344b3c; }
+.back-top { background:rgba(52,75,60,.96); box-shadow:0 8px 25px rgba(24,39,29,.2); }
+.progress { height:3px; background:linear-gradient(90deg,#9e7940,#f0dcae,#b28a4a); }
+footer { background:#293e32; color:#f2e5c6; }
+.reveal { transform:translateY(24px); }
+@media(max-width:720px) {
+  .hero { padding:48px 17px 112px; }
+  .hero::before { width:calc(100% - 24px); height:calc(100% - 28px); top:14px; }
+  .hero-description { max-width:430px; font-size:19px; line-height:1.42; margin-bottom:20px; }
+  .photo-frame { width:210px; height:210px; }
+  .hero-subtitle { letter-spacing:.2em; }
+  .date-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .date-card { padding:20px 5px; }
+  .date-card h3 { font-size:15px; letter-spacing:1px; }
+  .date-card p { font-size:10px; line-height:1.5; }
+  .quick-nav { width:calc(100% - 18px); max-width:520px; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; }
+  .quick-nav::-webkit-scrollbar { display:none; }
+  .quick-nav a { flex:0 0 auto; padding:10px 12px; font-size:9px; }
+  .back-top { right:14px; bottom:82px; }
+}
+@media(max-width:390px) {
+  .hero-description { font-size:17px; }
+  .date-icon { font-size:22px; }
+  .date-card h3 { font-size:13px; }
+  .quick-nav a { padding:9px 10px; }
+}
+
+
+/* =========================
+   TARJETAS FAMILIARES - MARCO EDITORIAL
+========================= */
+.family-container {
+  max-width: 940px;
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+.family-box {
+  min-width: 0;
+  padding: 23px 24px 20px;
+  border: 1px solid rgba(183,142,76,.72);
+  border-radius: 24px 24px 54px 24px;
+  background: linear-gradient(155deg, #fffefa 0%, #f7f6ec 52%, #e8eee3 100%);
+  box-shadow: 0 16px 42px rgba(47,67,51,.12), inset 0 0 0 5px rgba(255,255,255,.55);
+  position: relative;
+  overflow: hidden;
+  transition: transform .45s ease, box-shadow .45s ease;
+  text-align: center;
+}
+.family-box::before {
+  content: ""; position: absolute; inset: 9px; border: 1px solid rgba(190,157,99,.35);
+  border-radius: 17px 17px 46px 17px; pointer-events: none;
+}
+.family-box::after {
+  content: "❧"; position: absolute; right: 14px; bottom: -23px; font-family: Georgia,serif;
+  font-size: 100px; color: rgba(106,132,101,.10); transform: rotate(-25deg); pointer-events:none;
+}
+.family-box:hover { transform: translateY(-8px); box-shadow: 0 24px 55px rgba(47,67,51,.18); }
+.family-card-topline { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:12px;
+  color:#a78348; font-size:9px; letter-spacing:.28em; margin:0 0 14px; }
+.family-card-topline span:first-child, .family-card-topline span:last-child { font-size:15px; color:#c4a66e; }
+.family-photo { width:116px; height:116px; margin:0 auto 12px; position:relative; border-radius:50%; padding:5px;
+  border:1px solid #bd985c; background:linear-gradient(135deg,#fff9e9,#c4a46b,#fffdf4);
+  box-shadow:0 0 0 5px rgba(255,255,255,.72),0 10px 24px rgba(48,69,53,.13); overflow:hidden; }
+.family-photo img { position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; border:3px solid #fffaf0; }
+.family-photo-fallback { position:absolute; inset:5px; display:grid; place-items:center; border-radius:50%;
+  background:radial-gradient(circle,#fffdf5,#dfe8d9); color:#b58b4d; font-family:'Cormorant Garamond',serif; font-size:47px; }
+.family-icon { position:relative; z-index:1; color:#b58b4d; font-size:23px; line-height:1; margin:7px 0 5px; }
+.family-label { position:relative; z-index:1; color:#8d7952; font-size:8px; letter-spacing:.2em; margin:0 0 4px; }
+.family-box h3 { position:relative; z-index:1; font-family:'Cormorant Garamond',serif; font-size:35px; font-weight:600; letter-spacing:.02em; color:#344b3c; margin:0 0 5px; }
+.family-divider { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:10px; color:#b58b4d; margin:5px auto 9px; max-width:190px; }
+.family-divider::before,.family-divider::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,#c6a66b); }
+.family-divider::after { transform:scaleX(-1); }
+.family-divider span { font-size:12px; }
+.family-names { position:relative; z-index:1; }
+.family-box .person { border:0; padding:6px 3px; font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.15; color:#485448; }
+.family-card-bottom { position:relative; z-index:1; margin:12px 0 0; padding-top:10px; border-top:1px solid rgba(190,157,99,.35);
+  color:#8d7952; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; }
+.family-card-bottom span { color:#b58b4d; font-style:normal; margin-left:5px; }
+@media(max-width:720px) {
+  .family-container { grid-template-columns:1fr; max-width:430px; gap:18px; margin-top:28px; }
+  .family-box { padding:21px 20px 18px; }
+  .family-photo { width:104px; height:104px; }
+  .family-box h3 { font-size:32px; }
+  .family-box .person { font-size:18px; }
+}
+
+
+/* =========================================================
+   PORTADA RENOVADA — COHERENTE CON LA INVITACIÓN IMPRESA
+   Verde eucalipto, salvia, marfil y filetes dorados.
+========================================================= */
+.hero {
+  min-height: 100svh;
+  padding: clamp(42px, 7vh, 76px) clamp(22px, 5vw, 58px) 105px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #fffdf3 0%, #f6f2df 30%, #dce5ce 56%, #9caf8a 78%, #527653 100%);
+  isolation: isolate;
+}
+
+/* Arco dorado fino, como el marco de la invitación física */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 22px clamp(18px, 4vw, 54px) 18px;
+  width: auto;
+  height: auto;
+  top: 22px;
+  border: 1.5px solid rgba(190, 145, 59, .9);
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0 / 19% 19% 0 0;
+  box-shadow:
+    inset 0 18px 35px rgba(255,255,255,.32),
+    0 0 0 5px rgba(255,255,255,.13),
+    0 0 24px rgba(194,151,69,.2);
+  pointer-events: none;
+}
+
+/* Brillos discretos, sin competir con el nombre */
+.hero::after {
+  content: "✧";
+  top: 13%;
+  left: 12%;
+  color: #bd9147;
+  text-shadow: 0 0 13px rgba(255,235,177,.9);
+}
+
+/* Laterales tipo cortinaje/mantelería: pliegues verdes suaves */
+.side-drape {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: clamp(34px, 8vw, 112px);
+  opacity: .82;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(42,76,49,.82) 0%,
+      rgba(129,157,111,.72) 19%,
+      rgba(224,232,207,.48) 38%,
+      rgba(86,123,76,.42) 57%,
+      rgba(190,207,165,.5) 76%,
+      rgba(45,81,51,.78) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.16) 0 2px,
+      transparent 3px 10px,
+      rgba(35,72,43,.13) 11px 14px,
+      transparent 15px 23px);
+  filter: drop-shadow(0 0 10px rgba(37,69,43,.15));
+}
+.side-drape-left {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 76% 12%, 100% 25%, 73% 42%, 100% 58%, 72% 77%, 100% 100%, 0 100%);
+  border-right: 1px solid rgba(199,157,75,.75);
+}
+.side-drape-right {
+  right: 0;
+  transform: scaleX(-1);
+  clip-path: polygon(0 0, 100% 0, 76% 12%, 100% 25%, 73% 42%, 100% 58%, 72% 77%, 100% 100%, 0 100%);
+  border-right: 1px solid rgba(199,157,75,.75);
+}
+.hero-content {
+  z-index: 3;
+  width: min(100%, 700px);
+  padding: clamp(24px, 4vw, 42px) clamp(12px, 3vw, 30px);
+  border-radius: 48% 48% 24px 24px / 8% 8% 24px 24px;
+  background: linear-gradient(180deg, rgba(255,253,243,.38), rgba(255,253,243,.12));
+  text-shadow: 0 1px 0 rgba(255,255,255,.22);
+}
+.hero-top {
+  color: #526f4d;
+  font-size: 10px;
+  letter-spacing: clamp(2px, .55vw, 5px);
+  font-weight: 600;
+}
+.hero-description {
+  max-width: 570px;
+  color: #354b38;
+  font-size: clamp(13px, 1.5vw, 15px);
+  line-height: 1.9;
+  font-weight: 500;
+  text-shadow: none;
+}
+.hero-title {
+  color: #a77b2e;
+  text-shadow: 0 2px 0 rgba(255,255,255,.5);
+}
+.child-name {
+  color: #b88731;
+  text-shadow: 0 2px 0 rgba(255,255,255,.55);
+}
+.hero-subtitle {
+  color: #3f6243;
+  letter-spacing: 3px;
+}
+.cross, .wings, .scroll-cue span {
+  color: #b88b3f;
+}
+.photo-frame {
+  border-color: #c49a51;
+  box-shadow:
+    0 0 0 7px rgba(255,255,255,.58),
+    0 0 0 13px rgba(196,154,81,.18),
+    0 14px 38px rgba(45,75,47,.22);
+}
+.scroll-cue {
+  color: #3f6243;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .hero {
+    padding: 38px 16px 96px;
+  }
+  .hero::before {
+    inset: 14px 13px 12px;
+    border-radius: 48% 48% 0 0 / 13% 13% 0 0;
+  }
+  .side-drape {
+    width: 25px;
+    opacity: .62;
+  }
+  .hero-content {
+    padding: 25px 10px;
+    border-radius: 45% 45% 18px 18px / 5% 5% 18px 18px;
+  }
+  .hero-description {
+    max-width: 92%;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .hero-top {
+    letter-spacing: 2px;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE DE COLOR DE PORTADA — OLIVA DORADO / VERDE AMARILLENTO
+   Más vivo y luminoso, en sintonía con el verde oliva de la invitación física.
+========================================================= */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 42%,
+      #fff9e7 0%,
+      #f5efcf 27%,
+      #d9d99c 49%,
+      #b6bd70 69%,
+      #87954b 86%,
+      #68783c 100%);
+}
+.hero::before {
+  border-color: rgba(190, 147, 55, .95);
+  box-shadow:
+    inset 0 18px 35px rgba(255,255,255,.34),
+    0 0 0 5px rgba(255,255,255,.18),
+    0 0 28px rgba(199,160,62,.28);
+}
+.side-drape {
+  opacity: .9;
+  background:
+    linear-gradient(90deg,
+      rgba(104,120,55,.92) 0%,
+      rgba(153,166,78,.86) 19%,
+      rgba(224,224,166,.68) 38%,
+      rgba(174,185,99,.72) 57%,
+      rgba(207,211,139,.72) 76%,
+      rgba(112,130,58,.9) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.22) 0 2px,
+      transparent 3px 10px,
+      rgba(84,101,43,.15) 11px 14px,
+      transparent 15px 23px);
+  filter: drop-shadow(0 0 11px rgba(91,105,44,.18));
+}
+.side-drape-left,
+.side-drape-right {
+  border-color: rgba(204,164,72,.9);
+}
+.hero-top { color: #78833e; }
+.hero-subtitle,
+.scroll-cue { color: #68783b; }
+.hero-description { color: #4c5735; }
+.hero-title,
+.child-name { color: #ad812e; }
+.cross, .wings, .scroll-cue span { color: #b98d37; }
+
+
+
+/* =========================================================
+   PORTADA · JERARQUÍA TIPOGRÁFICA Y REFLEJO DORADO
+   Orden visual: mensaje, Mi Bautizo, fotografía y nombre.
+========================================================= */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-description {
+  order: 1;
+  max-width: 650px;
+  margin: 4px auto 23px;
+  font-size: clamp(17px, 2.2vw, 23px);
+  line-height: 1.55;
+  font-style: italic;
+}
+.cross { order: 2; margin: 0 0 2px; }
+.hero-title {
+  order: 3;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-style: italic;
+  text-transform: none;
+  font-size: clamp(58px, 9vw, 96px);
+  line-height: 1;
+  letter-spacing: .015em;
+  margin: 0 0 16px;
+  background: linear-gradient(105deg,
+    #8f6725 0%, #c59a43 18%, #fff0b5 34%,
+    #a87925 49%, #f8e5a0 63%, #b18432 79%, #f4d98b 91%, #8f6725 100%);
+  background-size: 260% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldReflection 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 1px rgba(111,78,25,.18));
+}
+.photo-frame {
+  order: 4;
+  width: min(56vw, 270px);
+  margin: 0 auto 13px;
+  border-radius: 50%;
+}
+.photo-frame img { border-radius: 50%; }
+.child-name {
+  order: 5;
+  font-family: 'Allura', cursive;
+  font-size: clamp(82px, 12vw, 124px);
+  line-height: .95;
+  margin: 0 0 3px;
+  background: linear-gradient(105deg,
+    #98702a 0%, #d0a34a 20%, #fff0b8 36%,
+    #a97928 52%, #f7e4a0 68%, #a97b2e 84%, #f5d98c 100%);
+  background-size: 260% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldReflection 6s ease-in-out infinite;
+  filter: drop-shadow(0 2px 1px rgba(111,78,25,.2));
+}
+.hero-subtitle { order: 6; margin-top: 3px; }
+.scroll-cue { order: 7; }
+@keyframes goldReflection {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+@media (max-width: 720px) {
+  .hero-description { font-size: clamp(16px, 4.3vw, 19px); margin-bottom: 18px; }
+  .hero-title { font-size: clamp(54px, 15vw, 76px); margin-bottom: 13px; }
+  .photo-frame { width: min(58vw, 215px); height: auto; aspect-ratio: 1; margin-bottom: 10px; }
+  .child-name { font-size: clamp(78px, 19vw, 104px); }
+}
+
+
+/* =========================================================
+   DETALLES SUPERIORES · VERDE BOSQUE + OLIVA DORADO
+   Toma el verde profundo de la referencia y lo combina con
+   el verde amarillento luminoso de la invitación impresa.
+========================================================= */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 43%,
+      #fffdf0 0%,
+      #f7f2d9 27%,
+      #e5e5b6 48%,
+      #c5ca83 68%,
+      #9ba65c 84%,
+      #526b45 100%);
+}
+/* La cruz toma el verde profundo de la muestra, como un sello ceremonial */
+.hero .cross {
+  display: grid;
+  place-items: center;
+  width: clamp(66px, 8vw, 82px);
+  height: clamp(66px, 8vw, 82px);
+  margin: 2px auto 12px;
+  border: 1px solid rgba(222, 190, 112, .9);
+  border-radius: 50%;
+  color: #e7c66e;
+  background: linear-gradient(145deg, #526b52 0%, #344f3d 58%, #263f32 100%);
+  box-shadow: 0 0 0 5px rgba(255,250,224,.48),
+              0 0 0 7px rgba(184,145,62,.36),
+              0 10px 24px rgba(41,65,44,.22),
+              inset 0 1px 8px rgba(255,255,255,.16);
+  text-shadow: 0 0 12px rgba(255,225,145,.42);
+  font-size: clamp(38px, 5vw, 49px);
+  line-height: 1;
+}
+.hero-top {
+  color: #344f3d;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255,255,255,.65);
+}
+.intro-ornament { color: #a98236; }
+.intro-ornament span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b68c3e 35%, #d7bd78 70%, transparent);
+}
+/* Laterales con un pliegue superior verde profundo y reflejos oliva */
+.side-drape {
+  background:
+    linear-gradient(90deg,
+      rgba(48,76,51,.96) 0%,
+      rgba(91,119,65,.91) 17%,
+      rgba(183,190,111,.78) 36%,
+      rgba(231,226,166,.64) 49%,
+      rgba(181,190,105,.76) 65%,
+      rgba(118,139,66,.9) 82%,
+      rgba(55,82,49,.96) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.2) 0 2px,
+      transparent 3px 9px,
+      rgba(44,70,43,.18) 10px 13px,
+      transparent 14px 22px);
+  filter: drop-shadow(0 0 12px rgba(44,69,42,.2));
+}
+.side-drape-left, .side-drape-right {
+  border-color: rgba(207,169,83,.96);
+}
+.hero::before {
+  border-color: rgba(190,145,57,.98);
+  box-shadow: inset 0 18px 35px rgba(255,255,255,.35),
+              0 0 0 5px rgba(255,255,255,.17),
+              0 0 28px rgba(199,160,62,.3);
+}
+.hero-title, .child-name {
+  filter: drop-shadow(0 2px 1px rgba(74,83,42,.18));
+}
+@media (max-width:720px) {
+  .hero .cross {
+    width: 64px;
+    height: 64px;
+    font-size: 37px;
+    margin-bottom: 10px;
+  }
+}
+
 </style>
 </head>
 
@@ -904,33 +1442,28 @@ footer {
 <header class="hero" id="inicio">
 
   <div class="stars" id="stars"></div>
+  <div class="side-drape side-drape-left" aria-hidden="true"></div>
+  <div class="side-drape side-drape-right" aria-hidden="true"></div>
 
   <div class="hero-content">
 
-    <div class="cross">✝</div>
-
     <p class="hero-top">Con la bendición de Dios</p>
+    <div class="intro-ornament" aria-hidden="true"><span></span> ✧ <span></span></div>
+    <p class="hero-description">
+      Con la alegría de nuestros corazones, les invitamos a ser partícipes
+      de este día tan especial, en el que nuestro hijo recibe el sacramento
+      del Bautismo.
+    </p>
 
-    <h1 class="hero-title gold-text">Mi bautizo</h1>
-
-    <div class="hero-subtitle">Un día de fe y bendición</div>
-
-    <div class="wings">⌁ ♡ ⌁</div>
+    <div class="cross" aria-hidden="true">✝</div>
+    <h1 class="hero-title gold-text">Mi Bautizo</h1>
 
     <div class="photo-frame">
       <img src="assets/naim.jpg" alt="Fotografía de Naim Isaac">
     </div>
 
     <h2 class="child-name gold-text">Naim Isaac</h2>
-
-    <div class="wings">✧ ✝ ✧</div>
-
-    <p class="hero-description">
-      Con la alegría de nuestros corazones,
-      les invitamos a compartir este día tan especial,
-      en el que nuestro hijo recibirá el sacramento
-      del Bautismo.
-    </p>
+    <div class="hero-subtitle">Un día de fe y bendición</div>
 
     <a href="#detalles" class="scroll-cue">
       DESCUBRE LA INVITACIÓN
@@ -993,7 +1526,7 @@ footer {
     </p>
 
     <a class="gold-button"
-       href="https://www.google.com/maps/dir/?api=1&destination=Iglesia+Santa+Ana+La+Recoleta+Sucre+Bolivia&travelmode=driving"
+       href="https://www.google.com/maps/place/Iglesia+de+Santa+Ana+de+la+Recoleta/@-19.0546035,-65.253516,67m/data=!3m1!1e3!4m6!3m5!1s0x93fbcf3bac3c7975:0xd0e87f96f3460490!8m2!3d-19.0546052!4d-65.2534146!16s%2Fg%2F11b7c16gw1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
        target="_blank" rel="noopener">
       <span>⌖</span>
       INDICACIONES PARA LLEGAR
@@ -1046,29 +1579,38 @@ footer {
   <div class="family-container">
 
     <article class="family-box reveal">
-
-      <div class="family-icon">♡</div>
-
+      <div class="family-card-topline"><span>✧</span><span>CON AMOR</span><span>✧</span></div>
+      <div class="family-photo" aria-label="Fotografía de los padres">
+        <div class="family-photo-fallback" aria-hidden="true">♡</div>
+        <img src="assets/padres.jpg" alt="Fotografía de los padres de Naim" onerror="this.style.display='none'">
+      </div>
+      <div class="family-icon">❧</div>
+      <p class="family-label">QUIENES ME GUÍAN CON AMOR</p>
       <h3>Mis padres</h3>
-
-      <span class="person">Ovidio Mamani A.</span>
-
-      <span class="person">Susana Gutiérrez Saavedra</span>
-
-      <span class="person">Ivette Yumara Mamani Gutiérrez</span>
-
+      <div class="family-divider"><span>✦</span></div>
+      <div class="family-names">
+        <span class="person">Ovidio Mamani A.</span>
+        <span class="person">Susana Gutiérrez Saavedra</span>
+        <span class="person">Ivette Yumara Mamani Gutiérrez</span>
+      </div>
+      <div class="family-card-bottom">Con todo mi cariño <span>♡</span></div>
     </article>
 
     <article class="family-box reveal">
-
+      <div class="family-card-topline"><span>✧</span><span>UNA BENDICIÓN</span><span>✧</span></div>
+      <div class="family-photo" aria-label="Fotografía de los padrinos">
+        <div class="family-photo-fallback" aria-hidden="true">✝</div>
+        <img src="assets/padrinos.jpg" alt="Fotografía de los padrinos de Naim" onerror="this.style.display='none'">
+      </div>
       <div class="family-icon">✧</div>
-
+      <p class="family-label">QUIENES ME ACOMPAÑAN EN LA FE</p>
       <h3>Mis padrinos</h3>
-
-      <span class="person">Hortencia Quispe M.</span>
-
-      <span class="person">Rubén Ramos</span>
-
+      <div class="family-divider"><span>✦</span></div>
+      <div class="family-names">
+        <span class="person">Hortencia Quispe M.</span>
+        <span class="person">Rubén Ramos</span>
+      </div>
+      <div class="family-card-bottom">Gracias por acompañarme <span>♡</span></div>
     </article>
 
   </div>
@@ -1123,7 +1665,7 @@ footer {
     <!-- REEMPLAZAR ESTE ENLACE POR EL LINK REAL DEL SALÓN -->
 
     <a class="gold-button"
-       href="https://www.google.com/maps/dir/?api=1&destination=Salon+de+Eventos+Las+Vegas+Rumi+Rumi+Sucre+Bolivia&travelmode=driving"
+       href="https://maps.app.goo.gl/TQYcXA8Y3icpCYNm6"
        target="_blank" rel="noopener">
       ⌖ CÓMO LLEGAR AL SALÓN
     </a>
@@ -1301,12 +1843,12 @@ footer {
 
   <a href="#inicio" class="home">⌂ Inicio</a>
 
-  <a href="https://www.google.com/maps/dir/?api=1&destination=Iglesia+Santa+Ana+La+Recoleta+Sucre+Bolivia&travelmode=driving"
+  <a href="https://www.google.com/maps/place/Iglesia+de+Santa+Ana+de+la+Recoleta/@-19.0546035,-65.253516,67m/data=!3m1!1e3!4m6!3m5!1s0x93fbcf3bac3c7975:0xd0e87f96f3460490!8m2!3d-19.0546052!4d-65.2534146!16s%2Fg%2F11b7c16gw1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
      target="_blank" rel="noopener">
     ⌖ Iglesia
   </a>
 
-  <a href="PEGA_AQUI_EL_ENLACE_REAL_DEL_SALON"
+  <a href="https://maps.app.goo.gl/TQYcXA8Y3icpCYNm6"
      target="_blank" rel="noopener">
     ⌖ Salón
   </a>
