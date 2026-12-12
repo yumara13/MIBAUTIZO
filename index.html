@@ -1,4 +1,4 @@
-
+     
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1623,6 +1623,36 @@ footer { background:#293e32; color:#f2e5c6; }
   .date-card p { font-size: 10px; line-height: 1.5; }
 }
 
+/* ICONOS FECHA / HORA / LUGAR: recorte circular uniforme */
+.date-icon-image {
+  width: 82px !important;
+  height: 82px !important;
+  flex: 0 0 82px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  isolation: isolate;
+  background: #183d2d;
+}
+.date-icon-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  clip-path: circle(50% at 50% 50%);
+}
+@media (max-width: 720px) {
+  .date-icon-image {
+    width: 62px !important;
+    height: 62px !important;
+    flex-basis: 62px !important;
+  }
+}
+
 </style>
 </head>
 
@@ -1667,7 +1697,7 @@ footer { background:#293e32; color:#f2e5c6; }
     <h1 class="hero-title gold-text">Mi Bautizo</h1>
 
     <div class="photo-frame">
-      <img src="assets/naim.jpg" alt="Fotografía de Naim Isaac">
+      <img src="assets/naim.jpeg" alt="Fotografía de Naim Isaac">
     </div>
 
     <h2 class="child-name gold-text">Naim Isaac</h2>
@@ -1698,8 +1728,7 @@ footer { background:#293e32; color:#f2e5c6; }
     <h2 class="heading">¿Dónde y cuándo?</h2>
 
     <p class="section-description">
-      Nos encantaría contar con tu presencia
-      en este momento tan especial para nuestra familia.
+      Nos encantaría contar con tu presencia en este momento tan especial para nuestra familia.
     </p>
 
   </div>
