@@ -313,4 +313,684 @@ html.js .hero.tarjeta-emerge{opacity:1;transform:none}
    FAMILIA
 ===================================================== */
 .family-section{background:radial-gradient(ellipse at 50% 0%,#fffef9,#eef1e6)}
-.family-container{max-width:940px;margin:34px auto
+.family-container{max-width:940px;margin:34px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;perspective:1200px;align-items:stretch}
+.family-box{
+  padding:26px 24px 22px;text-align:center;overflow:hidden;
+  border:1px solid rgba(183,142,76,.75);border-radius:26px 26px 56px 26px;
+  background:linear-gradient(155deg,#fffefa,#f7f6ec 52%,#e8eee3);
+  box-shadow:0 18px 42px rgba(47,67,51,.14),inset 0 0 0 5px rgba(255,255,255,.55)
+}
+.family-box::before{content:"";position:absolute;inset:9px;border:1px solid rgba(190,157,99,.35);border-radius:19px 19px 48px 19px;pointer-events:none}
+.family-box::after{content:"❧";position:absolute;right:14px;bottom:-23px;font-size:100px;color:rgba(106,132,101,.1);transform:rotate(-25deg);pointer-events:none;font-family:Georgia,serif}
+.family-box:hover{box-shadow:0 30px 60px rgba(47,67,51,.24),inset 0 0 0 5px rgba(255,255,255,.55)}
+.family-card-topline{display:flex;align-items:center;justify-content:center;gap:12px;color:#a78348;font-size:9px;letter-spacing:.28em;margin-bottom:14px;position:relative;z-index:1}
+.family-card-topline span:first-child,.family-card-topline span:last-child{font-size:15px;color:#c4a66e}
+.family-photo{width:120px;height:120px;margin:0 auto 12px;position:relative;border-radius:50%;padding:5px;border:1px solid #bd985c;
+  background:linear-gradient(135deg,#fff9e9,#c4a46b,#fffdf4);box-shadow:0 0 0 5px rgba(255,255,255,.72),0 12px 24px rgba(48,69,53,.2);overflow:hidden;z-index:1;transform:translateZ(40px)}
+.family-photo img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #fffaf0}
+.family-photo-fallback{position:absolute;inset:5px;z-index:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fffdf5,#dfe8d9);color:#b58b4d;font-family:var(--serif);font-size:47px}
+.family-icon{position:relative;z-index:1;color:#b58b4d;font-size:23px;line-height:1;margin:7px 0 5px}
+.family-label{position:relative;z-index:1;color:#8d7952;font-size:8px;letter-spacing:.2em;margin-bottom:4px}
+.family-box h3{position:relative;z-index:1;font-family:var(--serif);font-size:36px;font-weight:600;color:var(--forest2);margin:0 0 5px;transform:translateZ(25px)}
+.family-divider{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;color:#b58b4d;margin:5px auto 9px;max-width:190px}
+.family-divider::before,.family-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c6a66b)}
+.family-divider::after{transform:scaleX(-1)}
+.family-divider span{font-size:12px}
+.family-names{position:relative;z-index:1}
+.person{display:block;padding:6px 3px;font-family:var(--serif);font-size:20px;line-height:1.15;color:#485448}
+.family-card-bottom{position:relative;z-index:1;margin-top:12px;padding-top:10px;border-top:1px solid rgba(190,157,99,.35);color:#8d7952;font-family:var(--serif);font-style:italic;font-size:16px}
+.family-card-bottom span{color:#b58b4d;font-style:normal;margin-left:5px}
+
+/* =====================================================
+   RECEPCIÓN
+===================================================== */
+.reception{background:radial-gradient(ellipse at 50% 0%,#fffef9,#dfe8d6)}
+.reception-photo{
+  max-width:860px;height:380px;margin:36px auto;position:relative;border-radius:22px;overflow:hidden;
+  border:1px solid #c5a365;box-shadow:0 26px 60px rgba(27,53,39,.28);background:linear-gradient(135deg,#647d66,#24392e);
+  perspective:1000px
+}
+.reception-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08) translateY(calc(var(--py,0)*1px));transition:transform .2s linear}
+.photo-caption{position:absolute;bottom:0;left:0;right:0;padding:44px 20px 20px;color:#fff;font-family:var(--serif);font-size:32px;background:linear-gradient(transparent,rgba(15,30,22,.9))}
+.venue-card{max-width:660px;margin:0 auto;padding:36px 22px;border:1px solid rgba(190,151,75,.75);border-radius:24px;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(27,53,39,.14)}
+.venue-card .cross{order:initial;width:58px;height:58px;font-size:28px}
+.venue-card h3{font-family:var(--serif);color:var(--forest2);font-size:34px;margin:10px 0}
+.venue-card p{font-size:12.5px;margin:7px}
+.venue-card .gold-button{margin-top:20px}
+
+/* =====================================================
+   MÚSICA
+===================================================== */
+.music-section{background:radial-gradient(ellipse at 50% 0%,#335540,#1b3527 70%)}
+.music-grid{max-width:1060px;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1300px;align-items:stretch}
+.music-card{
+  border:1px solid rgba(218,190,133,.65);border-radius:20px;overflow:hidden;text-align:center;
+  background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 36px rgba(0,0,0,.28)
+}
+.music-card:hover{border-color:#f5dfa6;box-shadow:0 30px 56px rgba(0,0,0,.45)}
+.music-image{height:210px;position:relative;overflow:hidden;background:linear-gradient(135deg,#647d66,#24392e)}
+.music-image img{width:100%;height:100%;object-fit:cover;display:block}
+.music-image::after{content:"♫";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:65px;color:#f1d79d;text-shadow:0 0 25px #e8c77b;pointer-events:none}
+.music-image.has-photo::after{display:none}
+.music-content{padding:22px 16px 28px}
+.music-content h3{font-family:var(--serif);font-size:29px;color:#f5dda8;transform:translateZ(25px)}
+.music-content p{font-size:10px;color:#e1e6db;letter-spacing:1.2px;margin:8px 0 6px}
+.music-content p.tag{color:var(--gold-l);letter-spacing:.26em}
+.aurora-video{width:100%;max-height:260px;margin-top:14px;border-radius:12px;background:#14251c;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+
+/* =====================================================
+   DESPEDIDA
+===================================================== */
+.closing{min-height:560px;padding:110px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at center,#fffdf6 0%,#e8eee2 70%,#c8d4bf 100%)}
+.closing .stars .star{color:#c49a51;text-shadow:0 0 10px #e8c77b}
+.closing-content{max-width:650px;position:relative;z-index:2}
+.closing .cross{order:initial}
+.closing-title{font-family:var(--script);font-size:clamp(58px,11vw,94px);line-height:1.1}
+.closing-text{font-size:13.5px;max-width:480px;margin:10px auto;line-height:2}
+.wings{color:var(--gold);font-size:30px;letter-spacing:12px;margin:12px 0;animation:float 4s ease-in-out infinite}
+.closing-name{font-family:var(--serif);font-size:44px;color:var(--forest2);margin:10px}
+.closing-date{color:var(--gold-d);letter-spacing:.4em;font-size:11px;font-weight:500}
+
+.star{position:absolute;color:#e9ce91;animation:twinkle 3s infinite alternate;text-shadow:0 0 15px #eacb83}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+
+footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c6;font-family:var(--serif);font-size:20px;font-style:italic}
+
+/* =====================================================
+   NAVEGACIÓN FLOTANTE
+===================================================== */
+.quick-nav{
+  position:fixed;z-index:1000;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:5px;padding:7px;
+  border:1px solid rgba(225,204,160,.8);border-radius:50px;background:rgba(27,53,39,.9);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 38px rgba(10,22,15,.35);max-width:calc(100% - 18px)
+}
+.quick-nav a{color:#fff5db;font-size:10px;letter-spacing:.05em;text-align:center;padding:11px 15px;border-radius:30px;white-space:nowrap;transition:.3s}
+.quick-nav a:hover,.quick-nav a.home{background:linear-gradient(135deg,#d7bd86,#f0dfb7);color:#1f3a2c}
+.back-top{position:fixed;right:16px;bottom:92px;z-index:999;width:44px;height:44px;border-radius:50%;background:rgba(27,53,39,.95);color:#f3dba5;
+  border:1px solid var(--gold);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 25px rgba(0,0,0,.25)}
+.back-top.show{opacity:1;pointer-events:auto}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:760px){
+  .hero{padding:40px 16px 112px}
+  .hero-arch{width:118vw}
+  .cross{width:60px;height:60px;font-size:34px}
+  .photo-frame{width:min(60vw,220px)}
+  .date-grid{gap:8px}
+  .date-card{min-height:215px;padding:20px 5px 18px;border-radius:16px}
+  .date-icon-image{width:60px;height:60px;flex-basis:60px;margin-bottom:11px}
+  .date-card h3{font-size:14px;letter-spacing:1px;padding:4px 8px 2px}
+  .date-card p{font-size:10.5px;line-height:1.5}
+  .family-container{grid-template-columns:1fr;max-width:430px;gap:20px}
+  .music-grid{grid-template-columns:1fr;max-width:400px}
+  .music-image{height:230px}
+  .reception-photo{height:250px}
+  .photo-caption{font-size:25px}
+  .section{padding:76px 18px}
+  .timeline::before{left:29px}
+  .tl-dot{flex-basis:58px;height:58px;font-size:24px}
+  .quick-nav{width:calc(100% - 16px);max-width:520px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .quick-nav::-webkit-scrollbar{display:none}
+  .quick-nav a{flex:0 0 auto;padding:10px 13px;font-size:9.5px}
+  .back-top{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SOBRE DE ENTRADA
+===================================================== -->
+<div id="sobre-bautizo">
+  <span class="brillo b1">✧</span><span class="brillo b2">✦</span>
+  <span class="brillo b3">✧</span><span class="brillo b4">✦</span>
+
+  <div class="contenido-sobre">
+    <p class="sobre-nota">UNA INVITACIÓN ESPECIAL</p>
+    <h1 class="sobre-titulo">Para ti</h1>
+
+    <div class="sobre-escena">
+      <div class="sobre-caja">
+        <div class="sobre-base"></div>
+        <div class="sobre-carta"><b>Naim Isaac</b><small>MI BAUTIZO</small></div>
+        <div class="sobre-frente"></div>
+        <div class="sobre-solapa"></div>
+        <div class="sobre-sello">✝</div>
+      </div>
+    </div>
+
+    <div class="sobre-datos">
+      <p class="t1">Mi Bautizo</p>
+      <p class="t2">Naim Isaac</p>
+      <p class="sobre-nota" style="margin-top:8px">09 DE ENERO DE 2027</p>
+    </div>
+
+    <button class="sobre-boton" id="abrir-sobre">ABRIR MI INVITACIÓN ✨</button>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- =====================================================
+     PORTADA
+===================================================== -->
+<header class="hero" id="inicio">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+  <svg class="hero-arch" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9c7838" stop-opacity=".35"/>
+        <stop offset=".22" stop-color="#e4c77e"/>
+        <stop offset=".5" stop-color="#fff0bd"/>
+        <stop offset=".78" stop-color="#e4c77e"/>
+        <stop offset="1" stop-color="#9c7838" stop-opacity=".35"/>
+      </linearGradient>
+    </defs>
+    <path d="M 28 735 C 75 250, 245 42, 500 42 C 755 42, 925 250, 972 735"/>
+    <path class="p2" d="M 62 735 C 105 285, 262 76, 500 76 C 738 76, 895 285, 938 735"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-top">Con la bendición de Dios</p>
+    <div class="orn" style="order:0" aria-hidden="true"><span></span>✧<span></span></div>
+
+    <p class="hero-description">
+      Con la alegría de nuestros corazones, les invitamos a ser partícipes
+      de este día tan especial, en el que nuestro hijo recibe el sacramento
+      del Bautismo.
+    </p>
+
+    <div class="cross" aria-hidden="true">✝</div>
+    <h1 class="hero-title gold-text">Mi Bautizo</h1>
+
+    <div class="photo-frame">
+      <img src="naim.jpeg" alt="Fotografía de Naim Isaac">
+    </div>
+
+    <h2 class="child-name gold-text">Naim Isaac</h2>
+    <div class="hero-subtitle">Un día de fe y bendición</div>
+
+    <a href="#detalles" class="scroll-cue">
+      DESCUBRE LA INVITACIÓN
+      <span>↓</span>
+      DESLIZA PARA CONTINUAR
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- =====================================================
+     FECHA Y UBICACIÓN
+===================================================== -->
+<section class="section section-light" id="detalles">
+  <div class="reveal">
+    <p class="kicker">✧ Un día para recordar ✧</p>
+    <h2 class="heading">¿Dónde y cuándo?</h2>
+    <div class="orn" aria-hidden="true"><span></span>✧<span></span></div>
+    <p class="section-description">Nos encantaría contar con tu presencia en este momento tan especial para nuestra familia.</p>
+  </div>
+
+  <div class="date-grid">
+    <article class="date-card reveal" data-tilt="10">
+      <div class="date-icon-image" aria-label="Calendario"><img src="fecha.png" alt="Icono de calendario"></div>
+      <h3>FECHA</h3>
+      <p>09 de enero 2027</p>
+    </article>
+
+    <article class="date-card reveal" data-tilt="10">
+      <div class="date-icon-image" aria-label="Reloj"><img src="hora.png" alt="Icono de reloj"></div>
+      <h3>HORA</h3>
+      <p>16:00 horas</p>
+    </article>
+
+    <article class="date-card reveal" data-tilt="10">
+      <div class="date-icon-image" aria-label="Iglesia"><img src="iglesia.png" alt="Icono de iglesia"></div>
+      <h3>LUGAR</h3>
+      <p>Iglesia Santa Ana<br>de la Recoleta</p>
+    </article>
+  </div>
+
+  <div class="reveal btn-row">
+    <a class="gold-button"
+       href="https://www.google.com/maps/place/Iglesia+de+Santa+Ana+de+la+Recoleta/@-19.0546035,-65.253516,67m/data=!3m1!1e3!4m6!3m5!1s0x93fbcf3bac3c7975:0xd0e87f96f3460490!8m2!3d-19.0546052!4d-65.2534146!16s%2Fg%2F11b7c16gw1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+       target="_blank" rel="noopener">
+      <span>⌖</span> INDICACIONES PARA LLEGAR
+    </a>
+    <button class="gold-button outline" id="btnCalendario" type="button">
+      <span>🗓</span> AGREGAR A MI CALENDARIO
+    </button>
+  </div>
+</section>
+
+<!-- =====================================================
+     CUENTA REGRESIVA
+===================================================== -->
+<section class="section countdown-sec" id="cuenta">
+  <div class="reveal">
+    <p class="kicker">✧ Falta muy poco ✧</p>
+    <h2 class="heading">Cuenta regresiva</h2>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Días</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Horas</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Minutos</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Segundos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VERSÍCULO
+===================================================== -->
+<section class="verse">
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="cross">✝</div>
+    <p>«Dejen que los niños vengan a mí, y no se lo impidan, porque el reino de los cielos es de quienes son como ellos».</p>
+    <small>MATEO 19:14</small>
+  </div>
+</section>
+
+<!-- =====================================================
+     PROGRAMA
+===================================================== -->
+<section class="section section-light" id="programa">
+  <div class="reveal">
+    <p class="kicker">✧ Nuestro día ✧</p>
+    <h2 class="heading">Programa</h2>
+    <div class="orn" aria-hidden="true"><span></span>✧<span></span></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot">✝</div>
+      <div class="tl-body">
+        <div class="tl-time">16:00 HORAS</div>
+        <h3>Ceremonia religiosa</h3>
+        <p>Iglesia Santa Ana de la Recoleta</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">♫</div>
+      <div class="tl-body">
+        <div class="tl-time">AL TERMINAR LA CEREMONIA</div>
+        <h3>Celebración en familia</h3>
+        <p>Salón de Eventos Las Vegas · música, alegría y brindis</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FAMILIA
+===================================================== -->
+<section class="section family-section" id="familia">
+  <div class="reveal">
+    <p class="kicker">✧ Con amor y gratitud ✧</p>
+    <h2 class="heading">Las personas que me acompañan</h2>
+    <p class="section-description">Gracias por formar parte de mi vida y acompañarme en este camino de fe.</p>
+  </div>
+
+  <div class="family-container">
+    <article class="family-box reveal" data-tilt="8">
+      <div class="family-card-topline"><span>✧</span><span>CON AMOR</span><span>✧</span></div>
+      <div class="family-photo" aria-label="Fotografía de los padres">
+        <div class="family-photo-fallback" aria-hidden="true">♡</div>
+        <img src="./padres.jpeg" alt="Fotografía de los padres de Naim" onerror="this.style.display='none'">
+      </div>
+      <div class="family-icon">❧</div>
+      <p class="family-label">QUIENES ME GUÍAN CON AMOR</p>
+      <h3>Mis padres</h3>
+      <div class="family-divider"><span>✦</span></div>
+      <div class="family-names">
+        <span class="person">Ovidio Mamani Apala</span>
+        <span class="person">Susana Gutiérrez Saavedra</span>
+        <span class="person">Iveth Yumara Mamani Gutiérrez</span>
+      </div>
+      <div class="family-card-bottom">Con todo mi cariño <span>♡</span></div>
+    </article>
+
+    <article class="family-box reveal" data-tilt="8">
+      <div class="family-card-topline"><span>✧</span><span>UNA BENDICIÓN</span><span>✧</span></div>
+      <div class="family-photo" aria-label="Fotografía de los padrinos">
+        <div class="family-photo-fallback" aria-hidden="true">✝</div>
+        <img src="./padrinos.jpeg" alt="Fotografía de los padrinos de Naim" onerror="this.style.display='none'">
+      </div>
+      <div class="family-icon">✧</div>
+      <p class="family-label">QUIENES ME ACOMPAÑAN EN LA FE</p>
+      <h3>Mis padrinos</h3>
+      <div class="family-divider"><span>✦</span></div>
+      <div class="family-names">
+        <span class="person">Rubén Ramos</span>
+        <span class="person">Hortencia Quispe Mamani</span>
+      </div>
+      <div class="family-card-bottom">Gracias por acompañarme <span>♡</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- =====================================================
+     RECEPCIÓN
+===================================================== -->
+<section class="section reception" id="recepcion">
+  <div class="reveal">
+    <p class="kicker">✧ Después de la ceremonia ✧</p>
+    <h2 class="heading">¡Celebremos juntos!</h2>
+    <p class="section-description">Terminada la ceremonia religiosa, los esperamos para compartir una tarde muy especial en familia.</p>
+  </div>
+
+  <div class="reception-photo reveal" id="recepcionFoto">
+    <img src="salon.jpeg" alt="Fachada del Salón de Eventos Las Vegas"
+         onerror="this.style.display='none'; this.parentElement.classList.add('image-missing')">
+    <div class="photo-caption">Salón de Eventos Las Vegas</div>
+  </div>
+
+  <div class="venue-card reveal" data-tilt="5">
+    <div class="cross">⌂</div>
+    <h3>Salón de Eventos Las Vegas</h3>
+    <p>Av. Principal, zona Rumi Rumi N.º 45</p>
+    <p>Referencia: desvío al Barrio Bolivia</p>
+    <a class="gold-button" href="https://maps.app.goo.gl/TQYcXA8Y3icpCYNm6" target="_blank" rel="noopener">
+      ⌖ CÓMO LLEGAR AL SALÓN
+    </a>
+  </div>
+</section>
+
+<!-- =====================================================
+     AGRUPACIONES MUSICALES
+===================================================== -->
+<section class="section music-section section-dark" id="musica">
+  <div class="reveal">
+    <p class="kicker">✧ La alegría también se celebra ✧</p>
+    <h2 class="heading">Una celebración especial</h2>
+    <p class="section-description">La música nos acompañará para compartir y disfrutar este día tan esperado.</p>
+  </div>
+
+  <div class="music-grid">
+    <article class="music-card reveal" data-tilt="9">
+      <div class="music-image">
+        <img src="limite.jpeg" alt="Conjunto Musical Límite"
+             onload="this.parentElement.classList.add('has-photo')"
+             onerror="this.remove()">
+      </div>
+      <div class="music-content">
+        <p class="tag">AMENIZACIÓN MUSICAL</p>
+        <h3>Conjunto Musical Límite</h3>
+        <p>La música que acompaña nuestra celebración.</p>
+      </div>
+    </article>
+
+    <article class="music-card reveal" data-tilt="9">
+      <div class="music-image">
+        <img src="aurora.jpeg" alt="Grupo Aurora"
+             onload="this.parentElement.classList.add('has-photo')"
+             onerror="this.remove()">
+      </div>
+      <div class="music-content">
+        <p class="tag">INVITACIÓN ESPECIAL</p>
+        <h3>Grupo Aurora</h3>
+        <p>Una presentación especial para nuestro bautizo.</p>
+        <!-- Sube video.mp4 a la misma carpeta que index.html -->
+        <video class="aurora-video" controls playsinline preload="metadata">
+          <source src="video.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. Comprueba que el archivo se llame exactamente video.mp4.
+        </video>
+      </div>
+    </article>
+
+    <article class="music-card reveal" data-tilt="9">
+      <div class="music-image">
+        <img src="amadeus.jpeg" alt="Grupo Amadeus de Cochabamba"
+             onload="this.parentElement.classList.add('has-photo')"
+             onerror="this.remove()">
+      </div>
+      <div class="music-content">
+        <p class="tag">INVITACIÓN ESPECIAL</p>
+        <h3>Grupo Amadeus</h3>
+        <p>Cochabamba</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- =====================================================
+     DESPEDIDA
+===================================================== -->
+<section class="closing" id="despedida">
+  <div class="stars" id="closing-stars"></div>
+  <div class="closing-content reveal">
+    <div class="cross">✝</div>
+    <p class="closing-title gold-text">Gracias por ser parte</p>
+    <p class="closing-text">Que Dios bendiga sus hogares y nos permita compartir muchos momentos más.</p>
+    <div class="wings">✧ ✝ ✧</div>
+    <p class="closing-name">Naim Isaac</p>
+    <p class="closing-date">09 · ENERO · 2027</p>
+  </div>
+</section>
+
+</main>
+
+<footer>Con cariño, nuestra familia ♡</footer>
+
+<nav class="quick-nav" aria-label="Navegación rápida">
+  <a href="#inicio" class="home">⌂ Inicio</a>
+  <a href="https://www.google.com/maps/place/Iglesia+de+Santa+Ana+de+la+Recoleta/@-19.0546035,-65.253516,67m/data=!3m1!1e3!4m6!3m5!1s0x93fbcf3bac3c7975:0xd0e87f96f3460490!8m2!3d-19.0546052!4d-65.2534146!16s%2Fg%2F11b7c16gw1?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+     target="_blank" rel="noopener">⌖ Iglesia</a>
+  <a href="https://maps.app.goo.gl/TQYcXA8Y3icpCYNm6" target="_blank" rel="noopener">⌖ Salón</a>
+  <a href="#musica">♫ Música</a>
+</nav>
+
+<button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- SOBRE ---------- */
+  var pantalla = document.getElementById('sobre-bautizo');
+  var boton = document.getElementById('abrir-sobre');
+  var portada = document.getElementById('inicio');
+  root.classList.add('bloqueado');
+
+  function mostrarPortada(){ portada.classList.add('tarjeta-emerge'); }
+  function liberar(){ root.classList.remove('bloqueado'); }
+
+  boton.addEventListener('click', function(){
+    if (boton.disabled) return;
+    boton.disabled = true;
+    boton.textContent = 'ABRIENDO... ✨';
+    pantalla.classList.add('abierto');
+
+    for (var i = 0; i < 55; i++){
+      var p = document.createElement('span');
+      p.className = 'particula';
+      p.textContent = i % 3 === 0 ? '✦' : '✧';
+      p.style.left = (5 + Math.random()*90) + '%';
+      p.style.top = (25 + Math.random()*65) + '%';
+      p.style.fontSize = (12 + Math.random()*17) + 'px';
+      p.style.animationDelay = Math.random()*1.2 + 's';
+      pantalla.appendChild(p);
+    }
+    setTimeout(mostrarPortada, 1900);
+    setTimeout(function(){ pantalla.classList.add('cerrando'); liberar(); }, 2500);
+    setTimeout(function(){ pantalla.remove(); }, 4000);
+  });
+
+  /* ---------- ESTRELLAS ---------- */
+  function createStars(id, n){
+    var c = document.getElementById(id); if (!c) return;
+    for (var i = 0; i < n; i++){
+      var s = document.createElement('span');
+      s.className = 'star';
+      s.textContent = Math.random() > .5 ? '✧' : '·';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.fontSize = (8 + Math.random()*16) + 'px';
+      s.style.animationDelay = Math.random()*4 + 's';
+      s.style.animationDuration = (2 + Math.random()*4) + 's';
+      c.appendChild(s);
+    }
+  }
+  createStars('closing-stars', 28);
+
+  /* ---------- POLVO DORADO (canvas) ---------- */
+  (function(){
+    var cv = document.getElementById('heroCanvas');
+    if (!cv || reduce) return;
+    var ctx = cv.getContext('2d'), W, H, parts = [], visible = true;
+    function size(){
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio||1, 2);
+      W = cv.width = r.width*d; H = cv.height = r.height*d;
+    }
+    size(); window.addEventListener('resize', size);
+    var N = window.innerWidth < 760 ? 38 : 70;
+    for (var i = 0; i < N; i++) parts.push({
+      x: Math.random(), y: Math.random(), r: .6 + Math.random()*2.2,
+      v: .00012 + Math.random()*.0004, a: Math.random()*6.28, s: .6 + Math.random()
+    });
+    new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }).observe(cv);
+    (function loop(t){
+      requestAnimationFrame(loop);
+      if (!visible) return;
+      ctx.clearRect(0,0,W,H);
+      for (var i = 0; i < parts.length; i++){
+        var p = parts[i];
+        p.y -= p.v; p.x += Math.sin(t/1800 + p.a)*.0003;
+        if (p.y < -.02){ p.y = 1.02; p.x = Math.random(); }
+        var tw = .35 + .65*Math.abs(Math.sin(t/900*p.s + p.a));
+        var g = ctx.createRadialGradient(p.x*W, p.y*H, 0, p.x*W, p.y*H, p.r*5*(W/900+.6));
+        g.addColorStop(0, 'rgba(255,236,170,'+ (.9*tw) +')');
+        g.addColorStop(.35,'rgba(233,199,122,'+ (.35*tw) +')');
+        g.addColorStop(1, 'rgba(233,199,122,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x*W, p.y*H, p.r*5*(W/900+.6), 0, 6.283); ctx.fill();
+      }
+    })(0);
+  })();
+
+  /* ---------- PARALLAX 3D DE LA PORTADA ---------- */
+  if (!reduce){
+    portada.addEventListener('pointermove', function(e){
+      var r = portada.getBoundingClientRect();
+      portada.style.setProperty('--mx', ((e.clientX - r.left)/r.width*2 - 1).toFixed(3));
+      portada.style.setProperty('--my', ((e.clientY - r.top)/r.height*2 - 1).toFixed(3));
+    });
+    portada.addEventListener('pointerleave', function(){
+      portada.style.setProperty('--mx', 0); portada.style.setProperty('--my', 0);
+    });
+    /* giroscopio en móviles (solo donde no pide permiso) */
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function'){
+      window.addEventListener('deviceorientation', function(e){
+        if (e.gamma == null) return;
+        portada.style.setProperty('--mx', Math.max(-1, Math.min(1, e.gamma/30)).toFixed(3));
+        portada.style.setProperty('--my', Math.max(-1, Math.min(1, (e.beta-45)/30)).toFixed(3));
+      });
+    }
+  }
+
+  /* ---------- TARJETAS CON INCLINACIÓN 3D ---------- */
+  if (!reduce){
+    document.querySelectorAll('[data-tilt]').forEach(function(el){
+      var max = parseFloat(el.dataset.tilt) || 8;
+      var g = document.createElement('span'); g.className = 'glare'; el.appendChild(g);
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+        el.classList.remove('soltar'); el.classList.add('activo');
+        el.style.setProperty('--ry', ((px - .5)*max*2).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-(py - .5)*max*2).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', (px*100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (py*100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function(){
+        el.classList.add('soltar'); el.classList.remove('activo');
+        el.style.setProperty('--rx','0deg'); el.style.setProperty('--ry','0deg');
+      });
+    });
+  }
+
+  /* ---------- REVELADO ESCALONADO ---------- */
+  document.querySelectorAll('.date-grid,.family-container,.music-grid,.timeline').forEach(function(grp){
+    grp.querySelectorAll(':scope > .reveal').forEach(function(el,i){ el.style.setProperty('--d', (i*0.14)+'s'); });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- SCROLL: progreso, parallax, volver arriba ---------- */
+  var progress = document.getElementById('progress'), back = document.getElementById('backTop');
+  var foto = document.getElementById('recepcionFoto'), ticking = false;
+  function onScroll(){
+    var y = window.scrollY, h = root.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? y/h*100 : 0) + '%';
+    back.classList.toggle('show', y > 450);
+    root.style.setProperty('--sy', y);
+    if (foto && !reduce){
+      var r = foto.getBoundingClientRect();
+      foto.style.setProperty('--py', ((r.top + r.height/2 - window.innerHeight/2) * -.08).toFixed(1));
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  back.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---------- CUENTA REGRESIVA (09/01/2027 16:00, hora de Bolivia UTC-4) ---------- */
+  var meta = new Date('2027-01-09T16:00:00-04:00').getTime();
+  var ids = {d:'cd-d', h:'cd-h', m:'cd-m', s:'cd-s'}, prev = {};
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff = meta - Date.now();
+    if (diff <= 0){
+      document.getElementById('countdown').innerHTML = '<p class="cd-msg">¡Hoy es el gran día! ✝</p>';
+      clearInterval(timer); return;
+    }
+    var v = {
+      d: Math.floor(diff/864e5), h: Math.floor(diff%864e5/36e5),
+      m: Math.floor(diff%36e5/6e4), s: Math.floor(diff%6e4/1e3)
+    };
+    for (var k in v){
+      var txt = pad(v[k]), el = document.getElementById(ids[k]);
+      if (el && prev[k] !== txt){
+        el.textContent = txt; prev[k] = txt;
+        if (!reduce){ el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+      }
+    }
+  }
+  var timer = setInterval(tick, 1000); tick();
+
+  /* ---------- AGREGAR AL CALENDARIO (.ics) ---------- */
+  document.getElementById('btnCalendario').addEventListener('click', function(){
+    var ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bautizo Naim Isaac//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:bautizo-naim-isaac-20270109@yumara13.github.io',
+      'DTSTAMP:20261212T120000Z',
+      'DTSTART:20270109T200000Z','DTEND:20270109T230000Z',
+      'SUMMARY:Bautizo de Naim Isaac',
+      'LOCATION:Iglesia Santa Ana de la Recoleta',
+      'DESCRIPTION:Ceremonia a las 16:00. Después\\, celebración en el Salón de Eventos Las Vegas.',
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es el bautizo de Naim Isaac','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+    a.download = 'bautizo-naim-isaac.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>
