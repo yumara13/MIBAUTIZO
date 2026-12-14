@@ -30,16 +30,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 
-    /* TRES TARJETAS DE FAMILIA: 3 columnas en pantalla grande, 2 en tableta, 1 en celular */
-@media(min-width:981px){
-  .family-container{max-width:1080px;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .family-box{padding:26px 18px 22px}
-  .family-box h3{font-size:31px}
-  .person{font-size:19px}
+   /* FAMILIA: tarjetas del mismo tamaño, la última siempre centrada */
+.family-container{
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  max-width: 1080px !important;
 }
-@media(min-width:761px) and (max-width:980px){
-  .family-container{max-width:760px}
-  .family-box:last-child{grid-column:1 / -1;width:calc(50% - 13px);justify-self:center}
+.family-box{
+  flex: 0 1 330px !important;
+  max-width: 100% !important;
+  width: auto !important;
+}
+@media (max-width: 760px){
+  .family-container{ max-width: 430px !important; }
+  .family-box{ flex: 1 1 100% !important; }
+}
 }
 <style>
 
