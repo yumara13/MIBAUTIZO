@@ -31,6 +31,18 @@
 
 <style>
 
+  /* TRES TARJETAS DE FAMILIA: 3 columnas en pantalla grande, 2 en tableta, 1 en celular */
+@media(min-width:981px){
+  .family-container{max-width:1080px;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .family-box{padding:26px 18px 22px}
+  .family-box h3{font-size:31px}
+  .person{font-size:19px}
+}
+@media(min-width:761px) and (max-width:980px){
+  .family-container{max-width:760px}
+  .family-box:last-child{grid-column:1 / -1;width:calc(50% - 13px);justify-self:center}
+}
+  
 /* BOTÓN DE MÚSICA */
 .sound-btn{
   position:fixed;top:14px;right:14px;z-index:1500;width:44px;height:44px;border-radius:50%;
@@ -728,7 +740,7 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
       </div>
       <div class="family-icon">✧</div>
       <p class="family-label">QUIENES ME ACOMPAÑAN EN LA FE</p>
-      <h3>Mis padrinos</h3>
+      <h3>Padrinos de Bautizo</h3>
       <div class="family-divider"><span>✦</span></div>
       <div class="family-names">
         <span class="person">Rubén Ramos</span>
@@ -736,7 +748,24 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
       </div>
       <div class="family-card-bottom">Gracias por acompañarme <span>♡</span></div>
     </article>
-  </div>
+      </div>
+
+      <article class="family-box reveal" data-tilt="8">
+      <div class="family-card-topline"><span>✧</span><span>CON CARIÑO</span><span>✧</span></div>
+      <div class="family-photo" aria-label="Fotografía de los padrinos de recuerdos">
+        <div class="family-photo-fallback" aria-hidden="true">✦</div>
+        <img src="./recuerdos.jpeg" alt="Fotografía de los padrinos de recuerdos de Naim" onerror="this.style.display='none'">
+      </div>
+      <div class="family-icon">✦</div>
+      <p class="family-label">QUIENES GUARDAN ESTE DÍA CONMIGO</p>
+      <h3>Padrinos de recuerdos</h3>
+      <div class="family-divider"><span>✦</span></div>
+      <div class="family-names">
+        <span class="person">Felix Ignacio Ayaviri</span>
+        <span class="person">Maricel Gonzales Lucas</span>
+      </div>
+      <div class="family-card-bottom">Gracias por los recuerditos <span>♡</span></div>
+    </article>
 </section>
 
 <!-- =====================================================
