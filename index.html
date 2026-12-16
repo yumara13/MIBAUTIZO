@@ -29,26 +29,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-
-   /* FAMILIA: tarjetas del mismo tamaño, la última siempre centrada */
-.family-container{
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: 24px !important;
-  max-width: 1080px !important;
-}
-.family-box{
-  flex: 0 1 330px !important;
-  max-width: 100% !important;
-  width: auto !important;
-}
-@media (max-width: 760px){
-  .family-container{ max-width: 430px !important; }
-  .family-box{ flex: 1 1 100% !important; }
-}
-}
 <style>
 
 
@@ -523,6 +503,26 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+   /* FAMILIA: tarjetas del mismo tamaño, la última siempre centrada */
+.family-container{
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  max-width: 1080px !important;
+}
+.family-box{
+  flex: 0 1 330px !important;
+  max-width: 100% !important;
+  width: auto !important;
+}
+@media (max-width: 760px){
+  .family-container{ max-width: 430px !important; }
+  .family-box{ flex: 1 1 100% !important; }
+}
+   
 </style>
 </head>
 
@@ -634,7 +634,7 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
     <article class="date-card reveal" data-tilt="10">
       <div class="date-icon-image" aria-label="Reloj"><img src="hora.png" alt="Icono de reloj"></div>
       <h3>HORA</h3>
-      <p>16:00 horas</p>
+      <p>11:00 am horas</p>
     </article>
 
     <article class="date-card reveal" data-tilt="10">
