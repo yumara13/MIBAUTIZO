@@ -23,6 +23,40 @@
 <meta name="twitter:image" content="https://yumara13.github.io/MIBAUTIZO/whatsapp.jpg">
 
 <script>document.documentElement.classList.add('js');</script>
+<script>
+/* Diagnóstico: solo se muestra si el link termina en ?debug=1 */
+(function(){
+  if (location.search.indexOf('debug') === -1) return;
+  var msgs = [];
+  function pintar(){
+    var b = document.getElementById('dbgBox');
+    if (!b){
+      b = document.createElement('pre');
+      b.id = 'dbgBox';
+      b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;margin:0;padding:8px;max-height:45vh;overflow:auto;background:#b00020;color:#fff;font:11px/1.4 monospace;white-space:pre-wrap';
+      (document.body || document.documentElement).appendChild(b);
+    }
+    b.textContent = msgs.join('\n');
+  }
+  window.addEventListener('error', function(e){ msgs.push('ERROR: ' + e.message + ' (línea ' + e.lineno + ')'); pintar(); });
+  window.addEventListener('DOMContentLoaded', function(){
+    var h = document.getElementById('inicio'), o = document.getElementById('sobre-bautizo');
+    msgs.push('Navegador: ' + navigator.userAgent);
+    msgs.push('Pantalla: ' + innerWidth + 'x' + innerHeight);
+    msgs.push('reduce-motion: ' + matchMedia('(prefers-reduced-motion: reduce)').matches);
+    msgs.push('IntersectionObserver: ' + ('IntersectionObserver' in window));
+    msgs.push('translate/scale CSS: ' + (CSS.supports && CSS.supports('translate','0 0')) + '/' + (CSS.supports && CSS.supports('scale','1')));
+    msgs.push('sobre existe: ' + !!o + ' | portada existe: ' + !!h);
+    pintar();
+    setInterval(function(){
+      var h2 = document.getElementById('inicio'), o2 = document.getElementById('sobre-bautizo');
+      msgs[msgs.length > 6 ? 6 : msgs.length] = 'sobre: ' + (o2 ? o2.className || 'visible' : 'quitado') + ' | portada: ' + (h2 ? h2.className + ' op=' + getComputedStyle(h2).opacity : 'no existe');
+      pintar();
+    }, 1000);
+  });
+})();
+</script>
+
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,28 +312,3 @@ html.js .hero.tarjeta-emerge{opacity:1;transform:none}
   width:clamp(66px,19vw,112px);padding:clamp(16px,3vw,26px) 0 clamp(12px,2vw,18px);border-radius:16px;color:#fff;position:relative;
   background:linear-gradient(160deg,#355a42,#1b3527);border:1px solid rgba(226,195,125,.7);
   box-shadow:0 18px 30px rgba(27,53,39,.3),inset 0 1px 0 rgba(255,255,255,.18);
-  transform:rotateX(8deg)
-}
-.cd-box::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.28);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.cd-num{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(32px,7vw,56px);line-height:1;color:var(--gold-l)}
-.cd-num.flip{animation:flip .6s ease}
-@keyframes flip{0%{transform:rotateX(-90deg);opacity:0}100%{transform:rotateX(0);opacity:1}}
-.cd-lbl{display:block;margin-top:8px;font-size:clamp(7px,1.6vw,10px);letter-spacing:.22em;text-transform:uppercase;color:#d9e3d0}
-.cd-msg{font-family:var(--serif);font-size:30px;color:var(--forest2);font-style:italic}
-
-/* =====================================================
-   VERSÍCULO
-===================================================== */
-.verse{padding:clamp(90px,12vw,150px) 22px;text-align:center;position:relative;overflow:hidden;color:#fff;
-  background:radial-gradient(ellipse at 50% 0%,#47684f 0%,#2a4636 55%,#1a3226 100%)}
-.verse::before{content:"✝";position:absolute;left:50%;top:50%;font-size:clamp(260px,42vw,520px);line-height:1;color:rgba(240,217,156,.06);
-  transform:translate(-50%,calc(-50% + var(--sy,0)*-.05px));pointer-events:none}
-.verse .cross{order:0;position:relative;margin:0 auto 18px}
-.verse p{position:relative;max-width:720px;margin:14px auto 22px;font-family:var(--serif);font-style:italic;font-size:clamp(27px,5vw,40px);line-height:1.4;color:#fbf2d9}
-.verse small{position:relative;color:var(--gold-l);letter-spacing:.4em;font-size:10px}
-
-/* =====================================================
-   PROGRAMA
-===================================================== */
-.timeline{position:relative;max-width:560px;margin:40px auto 0;text-align:left;padding-left:0}
-.timeline::before{content:"";position:absolute;left:34px;t
