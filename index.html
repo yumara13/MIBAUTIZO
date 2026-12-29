@@ -23,46 +23,10 @@
 <meta name="twitter:image" content="https://yumara13.github.io/MIBAUTIZO/whatsapp.jpg">
  
 <script>document.documentElement.classList.add('js');</script>
-<script>
-/* Diagnóstico: solo se muestra si el link termina en ?debug=1 */
-(function(){
-  if (location.search.indexOf('debug') === -1) return;
-  var msgs = [];
-  function pintar(){
-    var b = document.getElementById('dbgBox');
-    if (!b){
-      b = document.createElement('pre');
-      b.id = 'dbgBox';
-      b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;margin:0;padding:8px;max-height:45vh;overflow:auto;background:#b00020;color:#fff;font:11px/1.4 monospace;white-space:pre-wrap';
-      (document.body || document.documentElement).appendChild(b);
-    }
-    b.textContent = msgs.join('\n');
-  }
-  window.addEventListener('error', function(e){ msgs.push('ERROR: ' + e.message + ' (línea ' + e.lineno + ')'); pintar(); });
-  window.addEventListener('DOMContentLoaded', function(){
-    var h = document.getElementById('inicio'), o = document.getElementById('sobre-bautizo');
-    msgs.push('Navegador: ' + navigator.userAgent);
-    msgs.push('Pantalla: ' + innerWidth + 'x' + innerHeight);
-    msgs.push('reduce-motion: ' + matchMedia('(prefers-reduced-motion: reduce)').matches);
-    msgs.push('IntersectionObserver: ' + ('IntersectionObserver' in window));
-    msgs.push('translate/scale CSS: ' + (CSS.supports && CSS.supports('translate','0 0')) + '/' + (CSS.supports && CSS.supports('scale','1')));
-    msgs.push('sobre existe: ' + !!o + ' | portada existe: ' + !!h);
-    pintar();
-    setInterval(function(){
-      var h2 = document.getElementById('inicio'), o2 = document.getElementById('sobre-bautizo');
-      msgs[msgs.length > 6 ? 6 : msgs.length] = 'sobre: ' + (o2 ? o2.className || 'visible' : 'quitado') + ' | portada: ' + (h2 ? h2.className + ' op=' + getComputedStyle(h2).opacity : 'no existe');
-      pintar();
-    }, 1000);
-  });
-})();
-</script>
- 
  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fuentes: carga sin bloquear la página (si Google Fonts tarda o está bloqueado, la invitación se ve igual) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
  
 <style>
  
@@ -415,13 +379,6 @@ html.js .hero.tarjeta-emerge{opacity:1;transform:none}
 .music-content p{font-size:10px;color:#e1e6db;letter-spacing:1.2px;margin:8px 0 6px}
 .music-content p.tag{color:var(--gold-l);letter-spacing:.26em}
 .music-video{display:block;width:100%;max-height:280px;margin:16px auto 0;border-radius:12px;object-fit:contain;background:#0f1d16;box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.video-facade{position:relative;display:block;width:100%;height:200px;margin:16px auto 0;padding:0;border:1px solid rgba(218,190,133,.6);border-radius:12px;cursor:pointer;
-  background-color:#0f1d16;background-size:cover;background-position:center;box-shadow:0 10px 22px rgba(0,0,0,.4);overflow:hidden}
-.video-facade::before{content:"";position:absolute;inset:0;background:rgba(10,24,16,.35)}
-.video-facade span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;
-  font-size:24px;padding-left:4px;color:#1f3a2c;background:linear-gradient(135deg,#f7e2a6,#c49a4d);box-shadow:0 0 24px rgba(232,198,107,.55);transition:transform .3s}
-.video-facade:hover span{transform:scale(1.1)}
-.video-msg{margin-top:10px;font-size:11px;color:#f0d99c}
 .video-link{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.18em;color:var(--gold-l);border-bottom:1px solid rgba(240,217,156,.5)}
 .family-names h4{font-family:var(--serif);font-style:italic;font-weight:500;font-size:16px;color:#8d7952;margin:12px 0 4px}
  
@@ -874,7 +831,10 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
         <p class="tag">AMENIZACIÓN MUSICAL</p>
         <h3>Grupo Límite</h3>
         <p>La música que acompaña nuestra celebración.</p>
-        <button class="video-facade" type="button" data-src="limite.mp4" data-poster="limite.jpg" aria-label="Reproducir video de Grupo Límite" style="background-image:url('limite.jpg')"><span>▶</span></button>
+        <video class="music-video" controls playsinline preload="none" poster="limite.jpg">
+          <source src="limite.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
         <a class="video-link" href="limite.mp4" target="_blank" rel="noopener">ABRIR VIDEO ↗</a>
       </div>
     </article>
@@ -890,7 +850,10 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
         <p class="tag">INVITACIÓN ESPECIAL</p>
         <h3>Grupo Aurora</h3>
         <p>Una presentación especial para nuestro bautizo.</p>
-        <button class="video-facade" type="button" data-src="aurora.mp4" data-poster="aurora.jpeg" aria-label="Reproducir video de Grupo Aurora" style="background-image:url('aurora.jpeg')"><span>▶</span></button>
+        <video class="music-video" controls playsinline preload="none" poster="aurora.jpeg">
+          <source src="aurora.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
         <a class="video-link" href="aurora.mp4" target="_blank" rel="noopener">ABRIR VIDEO ↗</a>
       </div>
     </article>
@@ -906,7 +869,10 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
         <p class="tag">INVITACIÓN ESPECIAL</p>
         <h3>Grupo Amadeus de Cochabamba</h3>
         <p>Una presentación especial para nuestro bautizo.</p>
-        <button class="video-facade" type="button" data-src="amadeus.mp4" data-poster="amadeus.jpg" aria-label="Reproducir video de Grupo Amadeus" style="background-image:url('amadeus.jpg')"><span>▶</span></button>
+        <video class="music-video" controls playsinline preload="none" poster="amadeus.jpg">
+          <source src="amadeus.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
         <a class="video-link" href="amadeus.mp4" target="_blank" rel="noopener">ABRIR VIDEO ↗</a>
       </div>
     </article>
@@ -942,52 +908,6 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
 </nav>
  
 <button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
- 
-<!-- RESPALDO: si el sobre ya se fue y la portada sigue oculta, se muestra igual -->
-<script>
-(function(){
-  var n = 0;
-  var t = setInterval(function(){
-    n++;
-    var h = document.getElementById('inicio'), o = document.getElementById('sobre-bautizo');
-    if (h && !h.classList.contains('tarjeta-emerge') && (!o || o.classList.contains('cerrando'))){
-      h.classList.add('tarjeta-emerge');
-    }
-    if (!o){ document.documentElement.classList.remove('bloqueado'); }
-    if (n > 40) clearInterval(t);
-  }, 1000);
-})();
-</script>
- 
-<!-- REVELADO AL DESLIZAR (script propio y con respaldo: si falla en algún celular, todo se muestra igual) -->
-<script>
-(function(){
-  function mostrarTodo(){
-    [].forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('visible'); });
-  }
-  try{
-    [].forEach.call(document.querySelectorAll('.date-grid,.family-container,.music-grid,.timeline'), function(grp){
-      var n = 0;
-      [].forEach.call(grp.children, function(el){
-        if (el.classList.contains('reveal')){ el.style.setProperty('--d', (n*0.14)+'s'); n++; }
-      });
-    });
-    if (!('IntersectionObserver' in window)){ mostrarTodo(); return; }
-    var disparado = false;
-    var io = new IntersectionObserver(function(entries){
-      disparado = true;
-      entries.forEach(function(en){
-        if (en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
-      });
-    }, {threshold:.05});
-    [].forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
-    /* respaldo: si en 6 segundos el navegador no avisó nada, se muestra todo */
-    setTimeout(function(){ if (!disparado) mostrarTodo(); }, 6000);
-  }catch(e){
-    mostrarTodo();
-  }
-})();
-</script>
  
 <script>
 (function(){
@@ -1117,6 +1037,17 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
     });
   }
  
+  /* ---------- REVELADO ESCALONADO ---------- */
+  document.querySelectorAll('.date-grid,.family-container,.music-grid,.timeline').forEach(function(grp){
+    grp.querySelectorAll(':scope > .reveal').forEach(function(el,i){ el.style.setProperty('--d', (i*0.14)+'s'); });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+ 
   /* ---------- SCROLL: progreso, parallax, volver arriba ---------- */
   var progress = document.getElementById('progress'), back = document.getElementById('backTop');
   var foto = document.getElementById('recepcionFoto'), ticking = false;
@@ -1219,44 +1150,20 @@ footer{padding:30px 22px 110px;text-align:center;background:#16291f;color:#f2e5c
     else if (sonando){ audio.play().catch(function(){}); }
   });
  
-  /* Videos: se crean solo cuando se toca la portada. Al verlos se pausa la música y los otros videos */
-  function todosLosVideos(){ return document.querySelectorAll('.music-video'); }
+  /* Al ver un video: se pausa la música y los otros videos; al terminar, vuelve la música */
+  var videos = document.querySelectorAll('.music-video');
   function hayVideoActivo(){
-    var vs = todosLosVideos();
-    for (var i = 0; i < vs.length; i++){ if (!vs[i].paused && !vs[i].ended) return true; }
+    for (var i = 0; i < videos.length; i++){ if (!videos[i].paused && !videos[i].ended) return true; }
     return false;
   }
-  function enlazar(v){
+  videos.forEach(function(v){
     v.addEventListener('play', function(){
       audio.pause();
-      [].forEach.call(todosLosVideos(), function(o){ if (o !== v) o.pause(); });
+      videos.forEach(function(o){ if (o !== v) o.pause(); });
     });
     function volver(){ setTimeout(function(){ if (sonando && !hayVideoActivo()) audio.play().catch(function(){}); }, 50); }
     v.addEventListener('pause', volver);
     v.addEventListener('ended', volver);
-  }
-  [].forEach.call(document.querySelectorAll('.video-facade'), function(b){
-    b.addEventListener('click', function(){
-      var v = document.createElement('video');
-      v.className = 'music-video';
-      v.controls = true;
-      v.setAttribute('playsinline', '');
-      v.preload = 'auto';
-      v.poster = b.getAttribute('data-poster');
-      v.src = b.getAttribute('data-src');
-      v.addEventListener('error', function(){
-        if (v.parentNode && !v.parentNode.querySelector('.video-msg')){
-          var m = document.createElement('p');
-          m.className = 'video-msg';
-          m.textContent = 'No se pudo reproducir aquí. Usa "Abrir video".';
-          v.parentNode.insertBefore(m, v.nextSibling);
-        }
-      });
-      b.parentNode.replaceChild(v, b);
-      enlazar(v);
-      var p = v.play();
-      if (p && p.catch){ p.catch(function(){}); }
-    });
   });
 })();
 </script>
